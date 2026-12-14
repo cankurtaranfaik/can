@@ -1,0 +1,17 @@
+{
+  "name": "Kan Grubuna Göre Beslenme",
+  "short_name": "Kan Beslenme",
+  "description": "Can Boğazdan Çıkar kitabına göre kan grubunuza şifa, yenilebilir ve zararlı besinler.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f2f7",
+  "theme_color": "#b3202c",
+  "icons": [
+    { "src": "ikonlar/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikonlar/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikonlar/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

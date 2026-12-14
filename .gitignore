@@ -1,0 +1,15 @@
+# Telifli kaynak kitap ve büyük dosyalar repoya girmesin
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# Ortam / sırlar
+.env
+*.key
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini

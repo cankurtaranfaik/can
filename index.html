@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover: iPhone çentiği/ada alanına kadar çiz; güvenli alanı CSS env() ile yönetiyoruz -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kan Grubuna Göre Beslenme</title>
+  <meta name="description" content="Can Boğazdan Çıkar kitabına göre kan grubunuza (0, A, B, AB) şifa, yenilebilir ve zararlı besinler.">
+
+  <!-- iOS: "Ana Ekrana Ekle" sonrası tam ekran, uygulama gibi açılması için -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kan Beslenme">
+  <link rel="apple-touch-icon" href="ikonlar/ikon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="ikonlar/ikon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#b3202c" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <!-- Üst çubuk: başlık + kan grubu seçici (segment kontrol) -->
+  <header class="ust">
+    <div class="ust-satir">
+      <h1 id="baslik">Ara</h1>
+      <button class="ikon-dugme" id="hakkinda-dugme" aria-label="Hakkında">ⓘ</button>
+    </div>
+    <div class="segment" role="radiogroup" aria-label="Kan grubu">
+      <button role="radio" data-grup="0">0</button>
+      <button role="radio" data-grup="A">A</button>
+      <button role="radio" data-grup="B">B</button>
+      <button role="radio" data-grup="AB">AB</button>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <!-- 1) ARA -->
+    <section class="gorunum" id="g-ara">
+      <div class="arama-kutu">
+        <input id="arama" type="search" placeholder="Besin ara: dana eti, hamsi, yoğurt…"
+               autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div id="ara-ozet"></div>
+      <ul class="liste" id="ara-sonuc"></ul>
+    </section>
+
+    <!-- 2) LİSTE -->
+    <section class="gorunum" id="g-liste" hidden>
+      <div class="filtreler" id="durum-filtre">
+        <button data-d="s" class="cip s">Şifa</button>
+        <button data-d="y" class="cip y">Yenilebilir</button>
+        <button data-d="z" class="cip z">Zararlı</button>
+        <button data-d="" class="cip">Tümü</button>
+      </div>
+      <div id="liste-govde"></div>
+    </section>
+
+    <!-- 3) ÖĞÜN KONTROLÜ -->
+    <section class="gorunum" id="g-ogun" hidden>
+      <p class="aciklama">Bir öğünde birlikte yiyeceğiniz besinleri ekleyin; kitabın birleştirme kurallarına göre kontrol edelim.</p>
+      <div class="arama-kutu">
+        <input id="ogun-arama" type="search" placeholder="Öğüne besin ekle…" autocomplete="off" autocorrect="off" spellcheck="false">
+      </div>
+      <ul class="liste kucuk" id="ogun-oneri"></ul>
+      <div id="ogun-tabak"></div>
+      <div id="ogun-sonuc"></div>
+    </section>
+
+    <!-- 4) GRUBUM -->
+    <section class="gorunum" id="g-grup" hidden></section>
+
+    <!-- 5) KURALLAR -->
+    <section class="gorunum" id="g-kural" hidden></section>
+
+    <!-- HAKKINDA (sekmesiz, ⓘ ile açılır) -->
+    <section class="gorunum" id="g-hakkinda" hidden></section>
+  </main>
+
+  <!-- Besin detayı: alttan açılan sayfa (bottom sheet) -->
+  <div class="perde" id="perde" hidden></div>
+  <div class="sayfa-alt" id="detay" hidden role="dialog" aria-modal="true" aria-labelledby="detay-ad"></div>
+
+  <!-- Alt sekme çubuğu -->
+  <nav class="sekmeler">
+    <button data-hedef="ara" class="aktif"><span>🔍</span>Ara</button>
+    <button data-hedef="liste"><span>📋</span>Liste</button>
+    <button data-hedef="ogun"><span>🍽️</span>Öğün</button>
+    <button data-hedef="grup"><span>🩸</span>Grubum</button>
+    <button data-hedef="kural"><span>📖</span>Kurallar</button>
+  </nav>
+
+  <!-- Veri dosyaları önce, uygulama mantığı en son yüklenir -->
+  <script src="js/besinler.js"></script>
+  <script src="js/kitap.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
