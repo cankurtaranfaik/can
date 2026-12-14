@@ -75,7 +75,7 @@ Her farklı hücre için Bulut'un kendi metnindeki (6. bölüm) listelere bakıl
 - **b — bilinçli fark:** Bulut'un metni kendi tablosuyla aynı → 23 hücre.
 - **c — Bulut metninde yok** → 39 hücre.
 - **metin birden çok listede** (Bulut'un iç tutarsızlığı) → 18 hücre.
-Uygulama tüm bu hücrelerde referans olarak D'Adamo değerini gösterir; Bulut değeri detayda karşılaştırma olarak görünür.
+**Karar (kullanıcı, 14.12.2026): “D'Adamo referans al, burası doğru.”** Bu nedenle 119 hücrenin tamamında doğru kabul edilen değer D'Adamo'nunkidir; bu hücreler kesinleşmiştir. Bulut'un değeri detay ekranında yalnızca karşılaştırma olarak görünür.
 
 | Besin | Grup | Bulut tablosu | D'Adamo | Değerlendirme |
 |---|---|---|---|---|
@@ -211,3 +211,7 @@ Uygulama tüm bu hücrelerde referans olarak D'Adamo değerini gösterir; Bulut 
 
 ## 14. Bulunan teknik hata: güncellemede eski dosya
 Service Worker kurulurken dosyalar tarayıcının HTTP önbelleğinden alınıyordu; yeni sürüm kurulsa bile eski veri kaydedilebiliyordu (testte yakalandı). `sw.js` kurulumu artık her dosyayı `cache: "reload"` ile sunucudan taze alıyor.
+
+## 15. Sınırlar (açıkça)
+- Gerçek iPhone'da test kullanıcı tarafından yapılmalıdır; geliştirme sırasında yalnızca 390 px genişlikte (iPhone CSS genişliği) tarayıcı çerçevesinde test edildi.
+- Yapılan doğrulamalar (iki bağımsız ayrıştırma yöntemi, hücre hücre fark sınıflandırması, sayfa atıflarının tek tek kontrolü) bilinen tüm hataları yakalamıştır; ancak hiçbir doğrulama sıfır hatayı kanıtlayamaz. Hata bulunursa `araclar/` altındaki betiklerle veri yeniden üretilebilir.
