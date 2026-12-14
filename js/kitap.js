@@ -360,8 +360,8 @@ const GENEL_KURALLAR = [
 
 // Uygulamada gösterilecek sorumluluk reddi / bilimsel durum notu
 const UYARI_METNI =
-  "Bu uygulama, Mehmet Ali Bulut'un \"Can Boğazdan Çıkar – Kan Gruplarına Göre Beslenme\" kitabındaki bilgileri " +
-  "özetler ve yalnızca bilgilendirme amaçlıdır; tıbbi tavsiye değildir. Kan grubuna göre beslenme bilimsel olarak " +
+  "Bu uygulama, Mehmet Ali Bulut'un \"Can Boğazdan Çıkar – Kan Gruplarına Göre Beslenme\" ve Peter J. D'Adamo'nun " +
+  "\"Eat Right for Your Type\" kitaplarındaki bilgileri özetler ve yalnızca bilgilendirme amaçlıdır; tıbbi tavsiye değildir. Kan grubuna göre beslenme bilimsel olarak " +
   "kanıtlanmış bir yöntem değildir: 2013'te yayımlanan sistematik bir derleme (Cusack ve ark., Am J Clin Nutr) bu diyetlerin " +
   "sağlık yararını destekleyen kanıt bulamamış; 1455 kişilik bir çalışmada (Wang ve ark., PLoS ONE 2014) görülen olumlu " +
   "etkiler kişinin kendi kan grubundan bağımsız çıkmıştır. Kronik hastalığınız, ilaç kullanımınız, gebelik veya emzirme " +

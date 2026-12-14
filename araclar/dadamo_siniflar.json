@@ -1,0 +1,3089 @@
+{
+ "baharat|agar": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|allspice": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "baharat|almond essence": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "baharat|anise": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "y"
+ },
+ "baharat|arrowroot": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|barley malt": {
+  "0": "y",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "baharat|basil": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|bay leaf": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|bergamot": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|blackstrap molasses": {
+  "A": "s"
+ },
+ "baharat|brown rice syrup": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|capers": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "y"
+ },
+ "baharat|caraway": {
+  "0": "y"
+ },
+ "baharat|caraway seeds": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|cardamom": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|carob": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|cayenne pepper": {
+  "0": "s",
+  "AB": "z",
+  "B": "y"
+ },
+ "baharat|chervil": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|chive": {
+  "0": "y"
+ },
+ "baharat|chives": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|chocolate": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|cinnamon": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "baharat|cloves": {
+  "0": "y"
+ },
+ "baharat|coriander": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|corn syrup": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "baharat|cornflour": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "baharat|cream of tartar": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|cumin": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|curry powder": {
+  "0": "s",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "baharat|dill": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|garlic": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|gelatine": {
+  "AB": "z"
+ },
+ "baharat|gelatine--plain": {
+  "0": "y",
+  "A": "z",
+  "B": "z"
+ },
+ "baharat|ginger": {
+  "A": "s"
+ },
+ "baharat|honey": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|horseradish": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "baharat|maple syrup": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|marjoram": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|mint": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|miso": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "baharat|molasses": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|mustard--dry": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|nutmeg": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|paprika": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|parsley": {
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "baharat|pepper--black and white ground, cayenne, peppercorns, red flakes": {
+  "A": "z"
+ },
+ "baharat|pepper--black or white peppercorns, ground, red pepper flakes": {
+  "AB": "z"
+ },
+ "baharat|pepper--ground black and white": {
+  "0": "z"
+ },
+ "baharat|pepper--ground black and white, peppercorns": {
+  "B": "z"
+ },
+ "baharat|pepper--peppercorns, red pepper flakes": {
+  "0": "y"
+ },
+ "baharat|pepper--red flakes": {
+  "B": "y"
+ },
+ "baharat|peppermint": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|pimento": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|rapadura": {
+  "0": "y"
+ },
+ "baharat|rice syrup": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|rosemary": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|saffron": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|sage": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|salt": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|savory": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|seaweed--dulse, kelp": {
+  "A": "y"
+ },
+ "baharat|seaweeds--dulse, kelp": {
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|seaweeds--dulse, kelp (bladderwrack)": {
+  "0": "s"
+ },
+ "baharat|soy sauce": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|spearmint": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|sugar--brown, white": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|tamari": {
+  "0": "y",
+  "A": "s",
+  "AB": "y"
+ },
+ "baharat|tamarind": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|tapioca": {
+  "AB": "z"
+ },
+ "baharat|tarragon": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|thyme": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "baharat|turmeric": {
+  "0": "s",
+  "A": "y",
+  "AB": "y"
+ },
+ "baharat|vanilla": {
+  "AB": "y"
+ },
+ "baharat|vanilla--essence, pod": {
+  "0": "z",
+  "A": "y",
+  "B": "y"
+ },
+ "baharat|vinegar, white": {
+  "AB": "z"
+ },
+ "baharat|vinegars--balsamic, cider, distilled white, herb, malt, red and white wine": {
+  "0": "z"
+ },
+ "baharat|vinegars--balsamic, cider, distilled white, herbs, red and white": {
+  "A": "z"
+ },
+ "baharat|vinegars--balsamic, cider, herb, red and white wine, white": {
+  "B": "y"
+ },
+ "baharat|vinegars--balsamic, cider, red wine": {
+  "AB": "y"
+ },
+ "baharat|wine": {
+  "A": "z"
+ },
+ "bakliyat|aduki beans": {
+  "0": "s",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "bakliyat|black beans": {
+  "0": "y",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "bakliyat|black-eyed beans": {
+  "0": "s",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "bakliyat|broad beans": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "bakliyat|cannellini beans": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "bakliyat|chick-peas": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "bakliyat|green beans": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "bakliyat|green peas": {
+  "AB": "y"
+ },
+ "bakliyat|kidney beans": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "bakliyat|lentils--brown, green, red": {
+  "0": "z",
+  "A": "s",
+  "B": "z"
+ },
+ "bakliyat|lentils--brown, red": {
+  "AB": "y"
+ },
+ "bakliyat|lentils--green": {
+  "AB": "s"
+ },
+ "bakliyat|lima beans": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "bakliyat|mangetouts": {
+  "B": "y"
+ },
+ "bakliyat|navy beans": {
+  "0": "z",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "bakliyat|peas--green": {
+  "0": "y",
+  "A": "y"
+ },
+ "bakliyat|peas--green, sugar-snap": {
+  "B": "y"
+ },
+ "bakliyat|pinto beans": {
+  "0": "s",
+  "A": "s",
+  "AB": "s"
+ },
+ "bakliyat|red beans": {
+  "A": "z",
+  "AB": "s"
+ },
+ "bakliyat|red soya beans": {
+  "A": "s",
+  "B": "y"
+ },
+ "bakliyat|soya beans": {
+  "0": "z",
+  "AB": "s"
+ },
+ "bakliyat|sugar-snap beans & peas": {
+  "A": "y"
+ },
+ "bakliyat|sugar-snap beans and peas": {
+  "0": "y"
+ },
+ "bakliyat|tamarind beans": {
+  "AB": "y"
+ },
+ "bakliyat|white beans": {
+  "A": "y"
+ },
+ "cay|alfalfa": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "cay|aloe": {
+  "0": "z",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|burdock root": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "cay|camomile": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|catnip": {
+  "0": "y",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|cayenne": {
+  "0": "s",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|chickweed": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|coltsfoot": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|corn silk": {
+  "AB": "z"
+ },
+ "cay|cornsilk": {
+  "0": "z",
+  "A": "z",
+  "B": "z"
+ },
+ "cay|dandelion": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|dong quai": {
+  "A": "y"
+ },
+ "cay|dong quai (chinese angelica)": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|echinacea": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "cay|elderflower": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|fenugreek": {
+  "0": "s",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|gentian": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|ginger": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "cay|ginseng": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "cay|golden seal": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "cay|green tea": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "cay|hawthorn": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "cay|hops": {
+  "0": "s",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|horehound": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|lime leaf": {
+  "0": "s"
+ },
+ "cay|linden": {
+  "0": "s",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|liquorice": {
+  "B": "s"
+ },
+ "cay|liquorice root": {
+  "0": "y",
+  "A": "y"
+ },
+ "cay|liquorice root (with doctor's permission)": {
+  "AB": "s",
+  "B": "s"
+ },
+ "cay|milk thistle": {
+  "A": "s"
+ },
+ "cay|mullein": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|parsley": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "s"
+ },
+ "cay|peppermint": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "s"
+ },
+ "cay|raspberry leaf": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "s"
+ },
+ "cay|red clover": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|rhubarb": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|rose-hip": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "cay|sage": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "s"
+ },
+ "cay|sarsaparilla": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|scullcap": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|senna": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|shepherd's purse": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "cay|spearmint": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|st john's wort": {
+  "0": "z",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|stone root": {
+  "A": "s"
+ },
+ "cay|strawberry leaf": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|thyme": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|valerian": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|vervain": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|yarrow": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "cay|yellow dock": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|abalone": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|albacore (tuna)": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "deniz|anchovy": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|barracuda": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|bluefish": {
+  "0": "s",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|carp": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|catfish": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|caviar": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|clam": {
+  "0": "y"
+ },
+ "deniz|clams": {
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|cod": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|conch": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|crab": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|crayfish": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|crocker": {
+  "0": "y"
+ },
+ "deniz|crockers": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|eels": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|frogs' legs": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|grouper": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|haddock": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "deniz|hake": {
+  "0": "s",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|halibut": {
+  "0": "s",
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "deniz|herring--fresh": {
+  "0": "y",
+  "AB": "y"
+ },
+ "deniz|herring--fresh, pickled": {
+  "A": "z",
+  "B": "y"
+ },
+ "deniz|herring--pickled": {
+  "0": "z",
+  "AB": "z"
+ },
+ "deniz|lemon sole": {
+  "0": "y"
+ },
+ "deniz|lobster": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|mackerel": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|mahi mahi": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|monkfish": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|mussels": {
+  "0": "y",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|octopus": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|oysters": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|perch": {
+  "0": "s"
+ },
+ "deniz|pike": {
+  "0": "s",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|plaice": {
+  "A": "z",
+  "AB": "z"
+ },
+ "deniz|porgy": {
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|prawns": {
+  "0": "y",
+  "B": "z"
+ },
+ "deniz|rainbow trout": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "deniz|red fish": {
+  "0": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|red snapper": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "deniz|sailfish": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "deniz|salmon": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|sardine": {
+  "0": "s",
+  "A": "s"
+ },
+ "deniz|sardines": {
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|scallop": {
+  "B": "y"
+ },
+ "deniz|scallops": {
+  "0": "y",
+  "A": "z",
+  "AB": "y"
+ },
+ "deniz|sea bass": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|sea trout": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|shad": {
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|shark": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|shrimp": {
+  "A": "z",
+  "AB": "z"
+ },
+ "deniz|smelts": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|smoked salmon": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|snails": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "z"
+ },
+ "deniz|snapper": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|sole": {
+  "0": "s",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "deniz|squid": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "deniz|squid (calamari)": {
+  "A": "z"
+ },
+ "deniz|striped bass": {
+  "0": "s",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "deniz|sturgeon": {
+  "0": "s",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "deniz|swordfish": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "et|bacon": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|beef, including minced": {
+  "0": "s",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "et|buffalo": {
+  "0": "s",
+  "A": "z",
+  "AB": "z"
+ },
+ "et|chicken": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|duck": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|goose": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|ham": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|heart": {
+  "0": "s",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|kidney": {
+  "0": "s",
+  "A": "z"
+ },
+ "et|lamb": {
+  "0": "s",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "et|liver--calf, chicken, pig": {
+  "0": "s",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "et|mutton": {
+  "0": "s",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "et|oxtail": {
+  "0": "s",
+  "A": "z"
+ },
+ "et|partridge": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|pheasant": {
+  "0": "y",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "et|pork": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|poussin": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|quail": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "et|rabbit": {
+  "0": "y",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "et|sweetbreads": {
+  "0": "s",
+  "A": "z"
+ },
+ "et|tripe": {
+  "0": "s",
+  "A": "z"
+ },
+ "et|turkey": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "et|veal": {
+  "0": "s",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "et|venison": {
+  "0": "s",
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "icecek|coffee--decaffeinated, regular": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "icecek|distilled spirits": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "icecek|green tea": {
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "icecek|lager": {
+  "0": "y",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "icecek|red wine": {
+  "A": "s"
+ },
+ "icecek|seltzer water": {
+  "0": "s",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "icecek|soda water": {
+  "0": "s",
+  "AB": "y"
+ },
+ "icecek|soda--cola, diet, others": {
+  "0": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "icecek|soda--diet, cola, others": {
+  "A": "z"
+ },
+ "icecek|tea--black, decaffeinated and regular": {
+  "A": "z"
+ },
+ "icecek|tea--black, decaffeinated, regular": {
+  "0": "z",
+  "AB": "z"
+ },
+ "icecek|tea--decaffeinated, regular": {
+  "B": "y"
+ },
+ "icecek|white wine": {
+  "A": "y"
+ },
+ "icecek|wine--red, rose, white": {
+  "0": "y"
+ },
+ "icecek|wine--red, white": {
+  "AB": "y",
+  "B": "y"
+ },
+ "kuruyemis|almond butter": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "kuruyemis|almonds": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "kuruyemis|brazil nuts": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "kuruyemis|cashew nuts": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "kuruyemis|chestnuts": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "kuruyemis|hazelnuts": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "kuruyemis|hickory nuts": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "kuruyemis|macadamia nuts": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "kuruyemis|peanut butter": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "z"
+ },
+ "kuruyemis|peanuts": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "z"
+ },
+ "kuruyemis|pecans": {
+  "0": "y"
+ },
+ "kuruyemis|pine nuts": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "kuruyemis|pistachio nuts": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "kuruyemis|poppy seeds": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "kuruyemis|pumpkin seeds": {
+  "0": "s",
+  "A": "s",
+  "AB": "z"
+ },
+ "kuruyemis|sesame butter": {
+  "0": "y"
+ },
+ "kuruyemis|sesame seeds": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "kuruyemis|sunflower margarine": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "kuruyemis|sunflower seeds": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "kuruyemis|tahini (sesame seed paste)": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "kuruyemis|walnuts": {
+  "0": "s",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyvesuyu|apple cider": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyvesuyu|apple juice": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyvesuyu|apricot juice": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyvesuyu|black cherry juice": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyvesuyu|cabbage juice": {
+  "0": "z",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "meyvesuyu|carrot juice": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyvesuyu|celery juice": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyvesuyu|cranberry juice": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "meyvesuyu|cucumber juice": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyvesuyu|grape juice": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "meyvesuyu|grapefruit juice": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyvesuyu|orange juice": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "meyvesuyu|other vegetable juices (corresponding with highlighted vegetables.) prune juice": {
+  "B": "y"
+ },
+ "meyvesuyu|papaya juice": {
+  "0": "y",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "meyvesuyu|pineapple juice": {
+  "0": "s",
+  "A": "s",
+  "B": "s"
+ },
+ "meyvesuyu|prune juice": {
+  "0": "s",
+  "A": "s"
+ },
+ "meyvesuyu|tomato juice": {
+  "A": "z",
+  "B": "z"
+ },
+ "meyvesuyu|tomato water (with lemon)": {
+  "0": "y"
+ },
+ "meyvesuyu|water (with lemon juice)": {
+  "B": "y"
+ },
+ "meyvesuyu|water with lemon juice (see above)": {
+  "A": "s"
+ },
+ "meyve|apples": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|apricots": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|bananas": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "meyve|blackberries": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|blackcurrants": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|blueberries": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|boysenberries": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|cherries": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyve|coconuts": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "meyve|cranberries": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "meyve|currants": {
+  "0": "y"
+ },
+ "meyve|dates": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|elderberries": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|figs--dried, fresh": {
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyve|figs--fresh, dried": {
+  "0": "s"
+ },
+ "meyve|gooseberries": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyve|grapefruit": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|grapes--black, green, purple, red": {
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "meyve|grapes--concord": {
+  "A": "y"
+ },
+ "meyve|grapes--green, purple, red": {
+  "0": "y"
+ },
+ "meyve|guava": {
+  "0": "y",
+  "A": "y",
+  "B": "y"
+ },
+ "meyve|guavas": {
+  "AB": "z"
+ },
+ "meyve|kiwi": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|kumquats": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|lemons": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|limes": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|loganberries": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "meyve|lychees": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|mangoes": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "meyve|melon--cantaloupe, honeydew": {
+  "0": "z"
+ },
+ "meyve|melons--canang, cantaloupe, casaba, crenshaw, christmas, honeydew, musk, spanish": {
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|melons--canang, casaba, crenshaw, christmas, musk, spanish": {
+  "0": "y",
+  "A": "y"
+ },
+ "meyve|melons--cantaloupe, honeydew": {
+  "A": "z"
+ },
+ "meyve|nectarines": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|oranges": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|papaya": {
+  "B": "s"
+ },
+ "meyve|papayas": {
+  "0": "y",
+  "A": "z",
+  "AB": "y"
+ },
+ "meyve|peaches": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|pears": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|persimmons": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "meyve|pineapple": {
+  "A": "s",
+  "B": "s"
+ },
+ "meyve|pineapples": {
+  "0": "y",
+  "AB": "y"
+ },
+ "meyve|plantains": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|plums--green, purple, red": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "meyve|pomegranates": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "meyve|prickly pears": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "meyve|prunes": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|raisins": {
+  "0": "y",
+  "A": "y",
+  "AB": "y"
+ },
+ "meyve|raspberries": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|red dates": {
+  "0": "y"
+ },
+ "meyve|redcurrants": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|rhubarb": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "meyve|star fruit": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "meyve|strawberries": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|tangerines": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "meyve|watermelons": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|alfalfa sprouts": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "sebze|asparagus": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|aubergines": {
+  "0": "z",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|avocado": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "sebze|bamboo shoots": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|beetroot leaves": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|beetroots": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|bok choy": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|broad beans": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "sebze|broccoli": {
+  "0": "s",
+  "A": "s",
+  "AB": "s"
+ },
+ "sebze|brussels sprouts": {
+  "AB": "y",
+  "B": "s"
+ },
+ "sebze|cabbage--chinese, red, white": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "s"
+ },
+ "sebze|carrots": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "s"
+ },
+ "sebze|cauliflower": {
+  "0": "z",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|celery": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "sebze|chervil": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|chicory": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|chilli peppers, jalapeno": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sebze|collard greens": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|coriander": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|cos lettuce": {
+  "A": "s"
+ },
+ "sebze|courgettes": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|cucumber": {
+  "0": "y",
+  "A": "y"
+ },
+ "sebze|cucumbers": {
+  "AB": "s",
+  "B": "y"
+ },
+ "sebze|daikons": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|dandelion greens": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "sebze|dill": {
+  "0": "y",
+  "B": "y"
+ },
+ "sebze|endive": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|escarole": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|fennel": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|garlic": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "sebze|ginger": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|globe artichokes": {
+  "0": "s",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "sebze|green olives": {
+  "0": "y"
+ },
+ "sebze|horseradish": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|jerusalem artichokes": {
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "sebze|jicama beans": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|kale": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|kohlrabi": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|leeks": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|lettuce--butterhead, cos, iceberg, webb": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|lettuce--butterheads, iceberg, webb": {
+  "A": "y"
+ },
+ "sebze|mangetouts": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|mesclun salad mixture": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|mung bean sprouts": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "sebze|mushrooms--abalone, chantarelles, cultivated, enoki, porcini, portobello, shiitake, tree oysters": {
+  "AB": "y"
+ },
+ "sebze|mushrooms--abalone, chantarelles, cultivated, enoki, porcini, portobello, tree oyster": {
+  "B": "y"
+ },
+ "sebze|mushrooms--abalone, chantarelles, enoki, maitake porcini, portobello, shiitake, tree oyster": {
+  "A": "y"
+ },
+ "sebze|mushrooms--abalone, chantarelles, enoki, porcini, portobello,tree oyster": {
+  "0": "y"
+ },
+ "sebze|mushrooms--cultivated": {
+  "A": "z"
+ },
+ "sebze|mushrooms--cultivated, shiitake": {
+  "0": "z"
+ },
+ "sebze|mushrooms--maitake": {
+  "AB": "s"
+ },
+ "sebze|mushrooms--shiitake": {
+  "B": "s"
+ },
+ "sebze|mustard greens": {
+  "0": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|okra": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|olives--black": {
+  "AB": "z"
+ },
+ "sebze|olives--black, greek, spanish": {
+  "0": "z",
+  "A": "z"
+ },
+ "sebze|olives--black, green, greek, spanish": {
+  "B": "z"
+ },
+ "sebze|olives--greek, green, spanish": {
+  "AB": "y"
+ },
+ "sebze|olives--green": {
+  "A": "y"
+ },
+ "sebze|onions--green, red, spanish, spring, yellow": {
+  "B": "y"
+ },
+ "sebze|onions--red, spanish, yellow": {
+  "0": "s",
+  "A": "s"
+ },
+ "sebze|onions--spanish, spring, red, yellow": {
+  "AB": "y"
+ },
+ "sebze|onions--spring": {
+  "A": "y"
+ },
+ "sebze|parsley": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|parsnips": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|peppers, red": {
+  "0": "s"
+ },
+ "sebze|peppers--green, red, yellow": {
+  "A": "z",
+  "AB": "z",
+  "B": "s"
+ },
+ "sebze|peppers--green, yellow": {
+  "0": "y"
+ },
+ "sebze|potatoes--red, white": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|pumpkin": {
+  "0": "s",
+  "B": "z"
+ },
+ "sebze|pumpkins": {
+  "A": "s",
+  "AB": "y"
+ },
+ "sebze|radicchio": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|radish sprouts": {
+  "0": "y",
+  "A": "y",
+  "B": "z"
+ },
+ "sebze|radishes": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "sebze|rappini": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|rocket": {
+  "0": "y",
+  "A": "y",
+  "B": "y"
+ },
+ "sebze|seaweeds": {
+  "0": "s",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|shallots": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|spinach": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|spring onions": {
+  "0": "y"
+ },
+ "sebze|squash--all types": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|swedes": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|sweet potatoes": {
+  "0": "s",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|sweetcorn": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "sebze|swiss chard": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|tapioca": {
+  "0": "s"
+ },
+ "sebze|tempe": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "z"
+ },
+ "sebze|tofu": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "z"
+ },
+ "sebze|tomatoes": {
+  "0": "y",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "sebze|turnips": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|water chestnuts": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|watercress": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sebze|yams": {
+  "0": "y",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "sebze|yicama beans": {
+  "0": "y"
+ },
+ "sos|jam (from acceptable fruits": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sos|jam (from acceptable fruits)": {
+  "A": "y"
+ },
+ "sos|jelly (from acceptable fruits": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sos|jelly (from acceptable fruits)": {
+  "A": "y"
+ },
+ "sos|ketchup": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "sos|mayonnaise": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sos|mustard": {
+  "0": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sos|mustard--prepared": {
+  "A": "y"
+ },
+ "sos|pickles--branston, dill, kosher, sweet, sour": {
+  "0": "z"
+ },
+ "sos|pickles--dill, kosher, sweet, sour": {
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sos|relish": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sos|salad dressing (low fat, from acceptable ingredients)": {
+  "0": "y"
+ },
+ "sos|salad dressing (low-fat, from acceptable ingredients)": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sos|worcestershire sauce": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|blue cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "sut|brie": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|butter": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|buttermilk": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|camembert": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|cheddar cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|cottage cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "sut|creme fraiche": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|edam cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|eggs--hen's": {
+  "A": "y"
+ },
+ "sut|emmenthal cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|farmer's cheese": {
+  "AB": "s"
+ },
+ "sut|feta cheese": {
+  "0": "y",
+  "A": "y",
+  "B": "s"
+ },
+ "sut|fromage frais": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|goat's cheese": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "sut|goat's milk": {
+  "0": "z",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "sut|good dairy alternatives": {
+  "0": "y",
+  "A": "s",
+  "AB": "y"
+ },
+ "sut|gouda cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|greek-style yogurt": {
+  "A": "y"
+ },
+ "sut|gruyere cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|high- low-fat soft cheese": {
+  "0": "z",
+  "A": "z"
+ },
+ "sut|high-/low-fat soft cheese": {
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|ice-cream": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "sut|jarlsburg cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|kefir": {
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "sut|milk--semi-skimmed, skimmed, whole": {
+  "A": "z"
+ },
+ "sut|milk--skimmed": {
+  "0": "z"
+ },
+ "sut|milk--skimmed, semi-skimmed": {
+  "AB": "y",
+  "B": "s"
+ },
+ "sut|milk--whole": {
+  "B": "y"
+ },
+ "sut|mozzarella cheese": {
+  "0": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "sut|mozzarella cheese--low-fat": {
+  "A": "y"
+ },
+ "sut|munster cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|neufachatel cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|parmesan cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|provolone cheese": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|quark": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|ricotta cheese": {
+  "0": "z",
+  "AB": "s",
+  "B": "s"
+ },
+ "sut|ricotta cheese--low-fat": {
+  "A": "y"
+ },
+ "sut|sherbet": {
+  "A": "z",
+  "AB": "z",
+  "B": "y"
+ },
+ "sut|soya cheese": {
+  "0": "y",
+  "A": "s",
+  "AB": "y"
+ },
+ "sut|soya milk": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|whey": {
+  "0": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "sut|yogurt--frozen, greek-style, with fruit": {
+  "0": "z",
+  "AB": "y",
+  "B": "s"
+ },
+ "sut|yogurt--frozen, natural, with fruit": {
+  "A": "y"
+ },
+ "tahil|amaranth": {
+  "0": "y",
+  "A": "s",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|bagels": {
+  "0": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|barley": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|barley flour": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|brown rice bread": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|buckwheat": {
+  "0": "y",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|buckwheat flour": {
+  "0": "y",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|bulgar wheat flour": {
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|corn flakes": {
+  "AB": "z"
+ },
+ "tahil|corn muffins": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|cornbread": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|cornflakes": {
+  "0": "z",
+  "A": "y",
+  "B": "z"
+ },
+ "tahil|cornmeal": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|couscous": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|cream of rice": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|cream of wheat": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|durum wheat bread": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|durum wheat flour": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|english muffins": {
+  "0": "z",
+  "A": "z"
+ },
+ "tahil|familia": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|farina": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|fin crisps": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|gluten flour": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|gluten free bread": {
+  "0": "y"
+ },
+ "tahil|gluten-free bread": {
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|graham flour": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|granola": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|grape nuts": {
+  "0": "z",
+  "A": "z",
+  "B": "y"
+ },
+ "tahil|hi-protein bread": {
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|ideal flat bread": {
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|kamut": {
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|kasha": {
+  "0": "y"
+ },
+ "tahil|matzos": {
+  "0": "z",
+  "A": "z",
+  "AB": "y"
+ },
+ "tahil|millet": {
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|millet bread": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|millet, puffed": {
+  "A": "y"
+ },
+ "tahil|millet--puffed": {
+  "0": "y"
+ },
+ "tahil|multi-grain bread": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|oat bran": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|oat bran muffins": {
+  "0": "z",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|oat flour": {
+  "0": "z",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|oatmeal": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|plain flour": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|polenta": {
+  "0": "z",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|pumpernickel bread": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|quinoa--flour or grain": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|rice bran": {
+  "0": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|rice cakes": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|rice flour": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|rice vermicelli": {
+  "0": "y"
+ },
+ "tahil|rice--basmati, brown, white": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "y"
+ },
+ "tahil|rice--puffed": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|rye": {
+  "B": "z"
+ },
+ "tahil|rye crisps": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "z"
+ },
+ "tahil|rye flour": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "z"
+ },
+ "tahil|ryeberry": {
+  "AB": "s"
+ },
+ "tahil|ryvita crispbreads": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "z"
+ },
+ "tahil|self-raising flour": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|semolina flour": {
+  "A": "z"
+ },
+ "tahil|semolina pasta": {
+  "0": "z",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|shredded wheat": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|soba (buckwheat) noodles": {
+  "0": "y",
+  "A": "s",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|soya flour bread": {
+  "0": "y",
+  "A": "s",
+  "AB": "s",
+  "B": "y"
+ },
+ "tahil|spelt": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|spelt bread": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|spelt flour": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "tahil|spinach flour": {
+  "A": "z"
+ },
+ "tahil|spinach pasta": {
+  "0": "z",
+  "B": "y"
+ },
+ "tahil|sprouted-wheat essen e bread": {
+  "B": "s"
+ },
+ "tahil|sprouted-wheat essene bread": {
+  "0": "s",
+  "A": "s",
+  "AB": "s"
+ },
+ "tahil|sprouted-wheat flour": {
+  "0": "z",
+  "A": "y",
+  "AB": "s"
+ },
+ "tahil|tapioca": {
+  "0": "y",
+  "A": "y",
+  "AB": "z",
+  "B": "z"
+ },
+ "tahil|wasa bread": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "s"
+ },
+ "tahil|wheat bran": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|wheat bran muffins": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|wheatgerm": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|white flour": {
+  "AB": "y"
+ },
+ "tahil|whole-wheat bread": {
+  "AB": "y"
+ },
+ "tahil|wholewheat bread": {
+  "0": "z",
+  "A": "z",
+  "B": "z"
+ },
+ "tahil|wholewheat flour": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "tahil|wild rice": {
+  "0": "y",
+  "A": "y",
+  "AB": "s",
+  "B": "z"
+ },
+ "yag|cod liver oil": {
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
+ },
+ "yag|corn oil": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "yag|cottonseed oil": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "yag|ghee": {
+  "B": "y"
+ },
+ "yag|groundnut oil": {
+  "0": "z",
+  "A": "z",
+  "AB": "y",
+  "B": "z"
+ },
+ "yag|linseed (flaxseed) oil": {
+  "0": "s",
+  "A": "s",
+  "AB": "y",
+  "B": "y"
+ },
+ "yag|olive oil": {
+  "0": "s",
+  "A": "s",
+  "AB": "s",
+  "B": "s"
+ },
+ "yag|rapeseed (canola) oil": {
+  "0": "y"
+ },
+ "yag|rapeseed oil": {
+  "A": "y",
+  "AB": "y",
+  "B": "z"
+ },
+ "yag|safflower oil": {
+  "0": "z",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "yag|sesame oil": {
+  "0": "y",
+  "A": "z",
+  "AB": "z",
+  "B": "z"
+ },
+ "yag|sunflower oil": {
+  "AB": "z",
+  "B": "z"
+ }
+}

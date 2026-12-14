@@ -1,13 +1,14 @@
 // Service Worker: uygulamayı çevrimdışı çalıştırır.
 // ÖNEMLİ: Dosyaları her güncellediğinizde SURUM değerini artırın (kan-v2, kan-v3 ...),
 // yoksa telefonlar eski önbelleği göstermeye devam eder.
-const SURUM = "kan-v2";
+const SURUM = "kan-v4";
 const DOSYALAR = [
   "./",
   "index.html",
   "css/stil.css",
   "js/besinler.js",
   "js/kitap.js",
+  "js/dadamo.js",
   "js/app.js",
   "manifest.webmanifest",
   "ikonlar/ikon-180.png",

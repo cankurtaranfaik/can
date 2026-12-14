@@ -16,7 +16,13 @@ const durum = {
   sekme: "ara",
   filtre: "s",
   ogun: [],                                 // öğüne eklenen besinlerin BESINLER indeksleri
+  // Öncelikli kaynak: "bulut" (Can Boğazdan Çıkar) ya da "dadamo" (Eat Right for Your Type).
+  // Öncelikli kaynakta bilgi yoksa diğer kaynağın değeri gösterilir (etiketle).
+  kaynak: localStorage.getItem("kaynak") || "dadamo",   // referans kitap D'Adamo (kullanıcı kararı)
 };
+const KAYNAK_AD = { bulut: "Can Boğazdan Çıkar", dadamo: "D'Adamo" };
+// Türkçe ek uyumu kaynağa göre değişir: "Çıkar'a", "D'Adamo'ya"
+const KAYNAK_GORE = { bulut: "Can Boğazdan Çıkar'a göre", dadamo: "D'Adamo'ya göre" };
 
 // ---------- Yardımcılar ----------
 const $ = (s) => document.querySelector(s);
@@ -43,9 +49,24 @@ const INDEKS = BESINLER.map((b, i) => ({
   en: normal(b.en || ""),
 }));
 
-/** Bir besinin seçili gruptaki durum kodu ("s" | "y" | "z" | "n") */
+/**
+ * Bir besinin bir kan grubundaki durumu, iki kaynağı birlikte değerlendirerek.
+ *   b.g = Bulut (Can Boğazdan Çıkar) değerleri, b.d = D'Adamo değerleri; sıra [0, A, B, AB]
+ * Dönüş: { kod: "s"|"y"|"z"|"n", kaynak: "bulut"|"dadamo"|null, yedek: true/false, diger: öbür kaynağın kodu }
+ *   yedek=true -> öncelikli kaynakta bilgi yoktu, değer diğer kaynaktan geldi
+ */
+function durumBilgi(b, grup = durum.grup) {
+  const i = GRUP_IDX[grup];
+  const deger = { bulut: b.g[i] || null, dadamo: (b.d && b.d[i]) || null };
+  const ana = durum.kaynak, oteki = ana === "bulut" ? "dadamo" : "bulut";
+  if (deger[ana]) return { kod: deger[ana], kaynak: ana, yedek: false, diger: deger[oteki] };
+  if (deger[oteki]) return { kod: deger[oteki], kaynak: oteki, yedek: true, diger: null };
+  return { kod: "n", kaynak: null, yedek: false, diger: null };
+}
+
+/** Kısa yol: yalnızca durum kodu ("s" | "y" | "z" | "n") */
 function durumu(b, grup = durum.grup) {
-  return b.g[GRUP_IDX[grup]] || "n";
+  return durumBilgi(b, grup).kod;
 }
 
 function rozet(kod) {
@@ -94,12 +115,17 @@ function ara(sorgu) {
 
 function besinSatiri(i, sorguN = "", es = null) {
   const b = BESINLER[i];
-  const kod = durum.grup ? durumu(b) : null;
-  const alt = es ? `“${kac(es)}” olarak · ${kac(KAT[b.k].ad)}` : kac(KAT[b.k].ad);
+  const bilgi = durum.grup ? durumBilgi(b) : null;
+  const parca = [es ? `“${kac(es)}” olarak` : "", kac(KAT[b.k].ad)];
+  if (bilgi) {
+    if (bilgi.yedek) parca.push(`<span class="kaynak-etiket">${KAYNAK_GORE[bilgi.kaynak]}</span>`);
+    else if (bilgi.diger && bilgi.diger !== bilgi.kod)       // iki kaynak farklı söylüyor
+      parca.push(`<span class="fark-etiket">${durum.kaynak === "bulut" ? "D'Adamo" : "Bulut"}: ${DURUM_AD[bilgi.diger]}</span>`);
+  }
   return `<li data-i="${i}">
       <span class="emo">${KAT[b.k].emoji}</span>
-      <span class="ad">${vurgula(b.ad, sorguN)}<small>${alt}${b.m ? " · kitap metni" : ""}</small></span>
-      ${kod ? rozet(kod) : ""}
+      <span class="ad">${vurgula(b.ad, sorguN)}<small>${parca.filter(Boolean).join(" · ")}</small></span>
+      ${bilgi ? rozet(bilgi.kod) : ""}
     </li>`;
 }
 
@@ -180,7 +206,7 @@ function cizListe() {
 
 // ---------- 3) ÖĞÜN KONTROLÜ ----------
 // Her besine kural denetimi için etiketler çıkar
-const KIRMIZI_ET = /dana|sığır|koyun|kuzu|keçi eti|manda|geyik|deve|ciğer|yürek|uykuluk|karışık|tavşan/i;
+const KIRMIZI_ET = /dana|sığır|koyun|kuzu|keçi eti|manda|geyik|deve|ciğer|yürek|uykuluk|karışık|tavşan|böbrek|işkembe|öküz/i;
 const HAMUR = /ekme|unu|un ürün|makarna|bulgur|kuskus|irmik|buğday|glüten/i;
 const YOGURT = /yoğurt|ayran|kefir/i;
 
@@ -204,18 +230,18 @@ function ogunDenetle(idxler) {
   const bulgu = [];
 
   if (proteinEt.length && var_("hamur").length)
-    bulgu.push(["kotu", "🍞", `<b>Et/balık + ekmek-hamur</b> (${kac(proteinEt.join(", "))} + ${kac(var_("hamur").join(", "))}). Kitap: “Et asla ekmekle yenmemeli; illa yenecekse ekmek et suyuna batırılmalı.” (s. 114, 207)`]);
+    bulgu.push(["kotu", "🍞", `<b>Et/balık + ekmek-hamur</b> (${kac(proteinEt.join(", "))} + ${kac(var_("hamur").join(", "))}). <b>Her iki kitap:</b> hayvansal protein ile ekmek/patates gibi nişasta birlikte yenmemeli; yanına yeşil sebze koyun (D'Adamo s. 255; Bulut s. 114, 207).`]);
   if (proteinEt.length && var_("sut").length)
-    bulgu.push(["kotu", "🥛", `<b>Et/balık + süt ürünü</b> (${kac(proteinEt.join(", "))} + ${kac(var_("sut").join(", "))}). Kitap: süt ürünleri et ve balıkla birlikte yenmemeli; yoğurt ile et arasına en az 8 saat konmalı. (s. 209, 243)`]);
+    bulgu.push(["kotu", "🥛", `<b>Et/balık + süt ürünü</b> (${kac(proteinEt.join(", "))} + ${kac(var_("sut").join(", "))}). <b>Bulut'a göre:</b> süt ürünleri et ve balıkla birlikte yenmemeli; yoğurt ile et arasına en az 8 saat konmalı (s. 209, 243). D'Adamo bu kuralı vermez.`]);
   if (var_("bakliyat").length && var_("yogurt").length)
-    bulgu.push(["kotu", "🫘", `<b>Bakliyat + yoğurt/ayran</b> (${kac(var_("bakliyat").join(", "))} + ${kac(var_("yogurt").join(", "))}). Kitap: “Nohut, kuru ve yeşil fasulye ile birlikte zinhar yoğurt ve ayran tüketmeyin!” (s. 274)`]);
+    bulgu.push(["kotu", "🫘", `<b>Bakliyat + yoğurt/ayran</b> (${kac(var_("bakliyat").join(", "))} + ${kac(var_("yogurt").join(", "))}). <b>Bulut'a göre:</b> nohut, kuru ve yeşil fasulye ile birlikte yoğurt ve ayran tüketilmemeli (s. 274). D'Adamo bu kuralı vermez.`]);
   if (var_("kirmizi").length && (var_("beyaz").length || var_("balik").length))
-    bulgu.push(["kotu", "🥩", `<b>Farklı et türleri karışmış.</b> Kırmızı eti ve beyaz eti hazmettiren enzimler farklıdır; etler karıştırılmamalı. (s. 113, 244)`]);
+    bulgu.push(["kotu", "🥩", `<b>Farklı et türleri karışmış.</b> <b>Bulut'a göre</b> kırmızı ve beyaz eti hazmettiren enzimler farklıdır; etler karıştırılmamalı (s. 113, 244).`]);
   const meyveler = var_("meyve");
   if (meyveler.length && B.some(x => !x.e.has("meyve")))
-    bulgu.push(["not", "🍎", `<b>Meyve yemekle aynı öğünde.</b> Meyveyi yemekten 40–50 dk önce veya en az 2 saat sonra, aç karnına yiyin. (s. 233, 257)`]);
+    bulgu.push(["not", "🍎", `<b>Meyve yemekle aynı öğünde.</b> <b>Bulut'a göre</b> meyveyi yemekten 40–50 dk önce veya en az 2 saat sonra, aç karnına yiyin (s. 233, 257).`]);
   if (meyveler.length > 1)
-    bulgu.push(["not", "🍇", `<b>Birden fazla meyve.</b> Farklı cins meyveler karıştırılmamalı (greyfurt–limon, vişne–kiraz gibi aynı cinsler hariç). (s. 257)`]);
+    bulgu.push(["not", "🍇", `<b>Birden fazla meyve.</b> <b>Bulut'a göre</b> farklı cins meyveler karıştırılmamalı; greyfurt–limon, vişne–kiraz gibi aynı cinsler hariç (s. 257).`]);
 
   return bulgu;
 }
@@ -265,6 +291,8 @@ function cizGrup() {
   const tablo = (satirlar) => `<table class="etki">${satirlar.map(([a, b]) => `<tr><td>${kac(a)}</td><td>${kac(b)}</td></tr>`).join("")}</table>`;
 
   kap.innerHTML = `
+    ${dadamoBolumu(durum.grup)}
+    <div class="bolum-baslik">Can Boğazdan Çıkar'a göre (M. A. Bulut)</div>
     <div class="kart">
       <div class="grup-bas">
         <div class="grup-harf" style="background:${G.renk}">${durum.grup}</div>
@@ -293,9 +321,48 @@ function cizGrup() {
     <div class="kart"><ul class="madde">${G.uyarilar.map(u => `<li>${kac(u)}</li>`).join("")}</ul></div>`;
 }
 
+/** Grubum ekranının D'Adamo ("Eat Right for Your Type") bölümü */
+function dadamoBolumu(g) {
+  const D = DADAMO[g];
+  const tablo2 = (satirlar) => `<table class="etki">${satirlar.map(([a, b]) => `<tr><td>${kac(a)}</td><td>${kac(b)}</td></tr>`).join("")}</table>`;
+  const tablo3 = (satirlar, basliklar) => `<table class="etki uc"><tr>${basliklar.map(h => `<th>${h}</th>`).join("")}</tr>
+      ${satirlar.map(r => `<tr>${r.map(h => `<td>${kac(h)}</td>`).join("")}</tr>`).join("")}</table>`;
+  const madde = (liste) => `<ul class="madde">${liste.map(x => `<li>${kac(x)}</li>`).join("")}</ul>`;
+  const kutu = (baslik, icerik, acik = false) =>
+    `<details class="kat"${acik ? " open" : ""}><summary>${baslik}</summary><div class="kart" style="box-shadow:none;margin:0">${icerik}</div></details>`;
+  return `
+    <div class="bolum-baslik">D'Adamo'ya göre: ${g} grubu, “${kac(D.lakap)}”</div>
+    <p class="aciklama">Peter J. D'Adamo, <i>Eat Right for Your Type</i> (${kac(D.sayfa)}). Bulut'un kitabındaki kilo listeleri bu kitaptan alınmıştır; bilgiler Türkçe özetlenmiştir.</p>
+    ${kutu("🧬 Profil", `${madde(D.profil)}
+        <p><b>Güçlü yanları:</b> ${kac(D.guclu)}</p>
+        <p><b>Zayıf yanları:</b> ${kac(D.zayif)}</p>
+        <p><b>Sağlık riskleri:</b> ${kac(D.riskler)}</p>
+        <p><b>Beslenme biçimi:</b> ${kac(D.diyet)}</p>`, true)}
+    ${kutu("⚖️ Kilo aldıran / verdiren besinler",
+        `<h3 style="margin-top:0">Kilo aldıranlar</h3>${tablo2(D.kiloAldiran)}<h3>Kilo verdirenler</h3>${tablo2(D.kiloVerdiren)}`)}
+    ${kutu("🍽️ Porsiyon ve sıklık",
+        `<p class="soluk">Sıklık Avrupa kökenliler (Türkiye) için; parantez içi: (Afrika / Asya kökenli). Kitaba göre sıklık porsiyondan önemlidir.</p>
+         ${tablo3(D.porsiyon, ["Besin", "Porsiyon", "Sıklık"])}`)}
+    ${kutu("💊 Takviyeler (vitamin, mineral, bitki)",
+        `<p><b>Odak:</b> ${D.takviyeOdak.map(kac).join(" · ")}</p>
+         <h3>Faydalı</h3>${madde(D.takviyeFaydali)}
+         ${D.takviyeDikkat.length ? `<h3>Dikkat / önerilmeyen</h3>${madde(D.takviyeDikkat)}` : ""}
+         <div class="uyari-satir not"><span>⚕️</span><span>Takviye kullanmadan önce mutlaka hekiminize danışın; özellikle ilaç kullanıyor, hamile ya da emziriyorsanız.</span></div>`)}
+    ${kutu("🏃 Stres ve egzersiz",
+        `<p>${kac(D.egzersizNot)}</p>${tablo3(D.egzersiz, ["Egzersiz", "Süre", "Sıklık"])}`)}`;
+}
+
 // ---------- 5) KURALLAR ----------
 function cizKural() {
   $("#g-kural").innerHTML = `
+    <div class="bolum-baslik">Eat Right for Your Type (P. J. D'Adamo) · referans</div>
+    <p class="aciklama">D'Adamo'nun kitabındaki soru-cevap bölümünden (s. 252–260) Türkçe özet.</p>
+    ${DADAMO_GENEL.map((k, n) => `
+      <div class="kart">
+        <h3 style="margin-top:0">${n + 1}. ${kac(k.baslik)}</h3>
+        <p>${kac(k.metin)}</p>
+      </div>`).join("")}
+    <div class="bolum-baslik">Can Boğazdan Çıkar (M. A. Bulut)</div>
     <p class="aciklama">Kitabın tüm kan grupları için önerdiği yeme-içme usulleri.</p>
     ${GENEL_KURALLAR.map((k, n) => `
       <div class="kart">
@@ -307,12 +374,21 @@ function cizKural() {
 
 // ---------- HAKKINDA ----------
 function cizHakkinda() {
-  const tablo = BESINLER.filter(b => !b.m).length;
+  const tablo = BESINLER.filter(b => !b.m && !b.dk).length;
+  const metin = BESINLER.filter(b => b.m).length;
+  const dadamoEsli = BESINLER.filter(b => b.d && !b.dk).length;
+  const dadamoYeni = BESINLER.filter(b => b.dk).length;
   $("#g-hakkinda").innerHTML = `
     <div class="kart">
       <h2>Bu uygulama hakkında</h2>
-      <p>Kaynak: <b>Mehmet Ali Bulut, “Can Boğazdan Çıkar – Kan Gruplarına Göre Beslenme”</b>, Hayat Yayınları.</p>
-      <p>Besin durumları kitabın sonundaki renkli <b>“Kan Gruplarına Göre Besinler Tablosu”</b>ndan (${tablo} besin) ve 6. bölümün metninden (bitki çayları vb.) alınmıştır.</p>
+      <p><b>1. kaynak:</b> Mehmet Ali Bulut, <b>“Can Boğazdan Çıkar – Kan Gruplarına Göre Beslenme”</b>, Hayat Yayınları. Kitabın sonundaki renkli besinler tablosundan ${tablo}, 6. bölümün metninden ${metin} besin.</p>
+      <p><b>2. kaynak:</b> Peter J. D'Adamo, <b>“Eat Right for Your Type”</b> (İngiltere baskısı). ${dadamoEsli} besin için karşılaştırma değeri; Bulut'ta olmayan ${dadamoYeni} besin Türkçe adlarıyla eklendi. Bulut'un tablosu D'Adamo'nun listelerinden uyarlanmıştır; iki kitap bazı besinlerde farklıdır.</p>
+      <h3>Öncelikli kaynak</h3>
+      <p class="soluk">Varsayılan referans D'Adamo'dur: Bulut'un renkli tablosu D'Adamo'dan uyarlanmıştır ve kendi metniyle çeliştiği hücrelerde metin D'Adamo ile aynıdır. Seçili kitapta bilgi yoksa diğerininki etiketle gösterilir.</p>
+      <div class="segment kaynak-sec">
+        <button data-kaynak="bulut" aria-checked="${durum.kaynak === "bulut"}">Can Boğazdan Çıkar</button>
+        <button data-kaynak="dadamo" aria-checked="${durum.kaynak === "dadamo"}">D'Adamo</button>
+      </div>
       <div class="uclu">
         <div class="s"><b>Şifa</b>Kitapta “en faydalı besinler (şifa olanlar)” — tablodaki yeşil.</div>
         <div class="y"><b>Yenilebilir</b>“Gıda olanlar”: zararı yok, şifa da değil — tablodaki sarı.</div>
@@ -340,20 +416,45 @@ function detayAc(i) {
     <div class="soluk">${KAT[b.k].emoji} ${kac(KAT[b.k].ad)}</div>
     <h2 id="detay-ad">${kac(b.ad)}</h2>
     ${b.en ? `<div class="soluk">${kac(b.en)}</div>` : ""}
-    <div class="dortlu">${GRUP_SIRA.map(g => {
-      const k = durumu(b, g);
-      return `<div class="${k}${g === durum.grup ? " secili" : ""}"><b>${g}</b>${DURUM_AD[k]}</div>`;
-    }).join("")}</div>
-    ${b.not ? `<div class="uyari-satir not"><span>📖</span><span>${kac(b.not)}</span></div>` : ""}
+    ${(() => {
+        const bulut = kaynakSatiri("Can Boğazdan Çıkar", "M. A. Bulut", b.dk ? null : b.g,
+          b.m ? "6. bölüm metni (tabloda yok)" : "kitabın sonundaki renkli tablo");
+        const dadamo = kaynakSatiri("Eat Right for Your Type", "P. J. D'Adamo · referans", b.d || null, "kan grubu besin listeleri");
+        return durum.kaynak === "dadamo" ? dadamo + bulut : bulut + dadamo;
+      })()}
+    ${b.bc ? `<div class="uyari-satir not"><span>🖨️</span><span>Bulut'un renkli tablosu <b>${b.bc.join(", ")}</b> grubunda kendi kitabının metniyle çelişiyor; metin D'Adamo ile aynı sınıfı veriyor. Muhtemel baskı/aktarım hatası.</span></div>` : ""}
+    ${farkNotu(b)}
+    ${b.not ? `<div class="uyari-satir not"><span>📖</span><span><b>Bulut:</b> ${kac(b.not)}</span></div>` : ""}
+    ${b.nd ? `<div class="uyari-satir not"><span>📘</span><span><b>D'Adamo:</b> ${kac(b.nd)}</span></div>` : ""}
     ${b.es ? `<p class="soluk">Diğer adlarla arama: ${b.es.map(kac).join(", ")}</p>` : ""}
-    ${b.g.includes(null) ? `<p class="soluk">“Bilgi yok”: kitap bu besin için o kan grubuna bir şey söylemiyor.</p>` : ""}
-    <p class="soluk">Kaynak: ${b.m ? "kitabın 6. bölüm metni (tabloda yer almıyor)" : "kitabın sonundaki renkli besinler tablosu"}.</p>
+    <p class="soluk">“Bilgi yok”: o kitap bu besin için o kan grubuna bir şey söylemiyor.</p>
     <button class="birincil" data-ogune="${i}">🍽️ Öğüne ekle</button>
     <button class="kapat" id="detay-kapat">Kapat</button>`;
   $("#detay").hidden = false;
   $("#perde").hidden = false;
 }
 function detayKapat() { $("#detay").hidden = true; $("#perde").hidden = true; }
+
+/** Detay sayfasında bir kaynağın 4 grup değerini gösteren satır (değer yoksa "listede yok" yazar) */
+function kaynakSatiri(kitap, yazar, degerler, aciklama) {
+  if (!degerler || degerler.every(x => !x))
+    return `<div class="kaynak-baslik">${kac(kitap)} <span>· ${kac(yazar)}</span></div>
+            <p class="soluk" style="margin:4px 0 10px">Bu kitapta bu besin yer almıyor.</p>`;
+  return `<div class="kaynak-baslik">${kac(kitap)} <span>· ${kac(yazar)} · ${kac(aciklama)}</span></div>
+    <div class="dortlu">${GRUP_SIRA.map((g, i) => {
+      const k = degerler[i] || "n";
+      return `<div class="${k}${g === durum.grup ? " secili" : ""}"><b>${g}</b>${DURUM_AD[k]}</div>`;
+    }).join("")}</div>`;
+}
+
+/** İki kitap aynı besin için farklı sınıf veriyorsa hangi gruplarda farklı olduğunu söyle */
+function farkNotu(b) {
+  if (!b.d || b.dk) return "";
+  const farkli = GRUP_SIRA.filter((g, i) => b.g[i] && b.d[i] && b.g[i] !== b.d[i]);
+  if (!farkli.length) return "";
+  return `<div class="uyari-satir not"><span>⚖️</span><span>İki kitap ${farkli.join(", ")} grubu için farklı sınıf veriyor.
+    Uygulama öncelik olarak <b>${KAYNAK_AD[durum.kaynak]}</b> kitabını kullanıyor (Hakkında ekranından değiştirilebilir).</span></div>`;
+}
 
 // ---------- Sekmeler ----------
 const BASLIK = { ara: "Ara", liste: "Liste", ogun: "Öğün kontrolü", grup: "Grubum", kural: "Genel kurallar", hakkinda: "Hakkında" };
@@ -376,9 +477,14 @@ function ciz() {
 // ---------- Olaylar ----------
 // Olay delegasyonu: tek dinleyici, data-* niteliklerine bakarak ne yapılacağına karar verir.
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-grup],[data-sec],[data-hedef],[data-git],[data-d],[data-sil],[data-ogune],li[data-i],#perde,#detay-kapat,#hakkinda-dugme,#hakkinda-kapat,#ogun-temizle");
+  const t = e.target.closest("[data-kaynak],[data-grup],[data-sec],[data-hedef],[data-git],[data-d],[data-sil],[data-ogune],li[data-i],#perde,#detay-kapat,#hakkinda-dugme,#hakkinda-kapat,#ogun-temizle");
   if (!t) return;
 
+  if (t.dataset.kaynak) {                              // öncelikli kitap seçimi (Hakkında)
+    durum.kaynak = t.dataset.kaynak;
+    localStorage.setItem("kaynak", durum.kaynak);
+    return cizHakkinda();
+  }
   if (t.dataset.grup) return grupSec(t.dataset.grup);
   if (t.dataset.sec) return grupSec(t.dataset.sec);
   if (t.dataset.hedef) return sekmeyeGit(t.dataset.hedef);

@@ -180,3 +180,14 @@ table.etki td:first-child { font-weight: 600; width: 40%; }
 
 .bos { text-align: center; color: var(--soluk); padding: 30px 10px; }
 mark { background: color-mix(in srgb, var(--vurgu) 22%, transparent); color: inherit; border-radius: 3px; }
+
+/* ===== İki kaynak (Bulut / D'Adamo) ===== */
+.kaynak-baslik { font-weight: 700; font-size: 14px; margin: 14px 0 0; }
+.kaynak-baslik span { font-weight: 400; color: var(--soluk); font-size: 12px; }
+.kaynak-etiket { color: #2e6fd1; }
+.fark-etiket { color: var(--yen); }
+.segment.kaynak-sec { grid-template-columns: 1fr 1fr; margin: 8px 0 4px; }
+.segment.kaynak-sec button { font-size: 14px; }
+table.etki.uc td:first-child { width: auto; }
+table.etki th { text-align: left; font-size: 12px; color: var(--soluk); font-weight: 600; padding: 4px; border-bottom: .5px solid var(--cizgi); }
+@media (prefers-color-scheme: dark) { .kaynak-etiket { color: #6ea8ff; } }

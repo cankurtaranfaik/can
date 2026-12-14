@@ -176,7 +176,8 @@ METIN = [
     ("sut", "Yayık ayranı", "R", "R", "Y", "R"),
     ("sut", "Kaşar peyniri (yağlı, eski / yeni)", None, "R", None, None),   # A süt/zararlı (s. 265)
     ("sut", "Hellim peyniri", None, "Y", None, None),                         # A süt/yenilebilir (s. 265)
-    ("tatli", "Pekmez (melas)", None, None, "Y", "Y"),                        # B ve AB baharat/yenilebilir: "Melas"
+    ("tatli", "Pekmez (melas)", None, None, "Y", "Y"),
+    ("meyve", "Trabzon hurması (cennet meyvesi)", "Y", "Y", "R", "R"),  # 0 ve A yenilebilir; B ve AB zararlı (s. 254, 270, 284, 295)                        # B ve AB baharat/yenilebilir: "Melas"
     # Bitki çayları: her grubun "Çaylar" listesinden
     ("cay", "Adaçayı çayı", "Y", None, "G", "G"),
     ("cay", "Ahududu yaprağı çayı", "Y", "Y", "G", "Y"),
@@ -209,6 +210,7 @@ METIN = [
     ("cay", "Sinameki", "R", "Y", "R", "R"),
     ("cay", "Şerbetçiotu", "G", "Y", "R", None),
     ("cay", "Zencefil çayı", "G", "G", "G", "G"),
+    ("cay", "Maydanoz çayı", None, "Y", "G", None),            # A çay/yenilebilir, B çay/şifa
 ]
 KATEGORI_EK = {"cay": ("Bitki çayları", "🍵")}
 
@@ -242,6 +244,7 @@ ESANLAM = {
     "Sakız kabağı (kara kabak)": ["kabak yemeği"],
     "Zeytinyağı": ["sızma zeytinyağı"],
     "Sade soda (maden suyu)": ["maden suyu", "soda"],
+    "Hurma": ["medine hurması", "acve", "ajve", "kudüs hurması", "kuru hurma"],  # tablo: "Date (all)" = tüm hurmalar
 }
 
 # 6) Kullanıcıya gösterilecek açıklama notları (kitaptaki etiket belirsizse vb.)
@@ -254,9 +257,24 @@ NOTLAR = {
     "Midye (akivades / clam)": "Kitabın tablosunda iki ayrı “Midye” satırı var; bu satırın İngilizce karşılığı “Clam” (akivades).",
     "Kaymak": "Kitabın tablosunda “Kaymak”; İngilizce karşılığı “Buttermilk” (yayık altı).",
     "Yoğurt": "Ayran ve cacık yoğurttan yapıldığı için yoğurt değerlendirmesi esas alınabilir. Kitap: bakliyat ve et ile birlikte yoğurt/ayran yenmemeli.",
+    "Hurma": "Tablodaki satır tüm hurma çeşitlerini kapsar (İngilizcesi “Date (all)”); Medine hurması (acve) da buna girer. Kitap: bağırsak florasını en hızlı düzelten besinlerin başında hurma ve sarımsak gelir, hurma yıkanmadan yenmeli (s. 123–124); 0 grubu için hurma sıkıntılıdır (s. 253); B grubunun hurmalara, özellikle yapay olan Kudüs hurmasına tepkisi vardır (s. 284).",
     "Kuru fasulye": "Kitap A grubu için dermason türünü zararlı, normal Anadolu kuru fasulyesini yenilebilir sayar (s. 267).",
 }
 
+
+# 7) Bulut'un renkli tablosunun KENDİ METNİYLE çeliştiği ve metnin D'Adamo ile aynı olduğu hücreler
+#    (muhtemel baskı/aktarım hatası). Uygulama D'Adamo'yu referans aldığı için bu hücrelerde D'Adamo
+#    değeri gösterilir; Bulut tablosunun değeri karşılaştırmada bu notla birlikte görünür.
+TABLO_CELISKI = {
+    "Bıldırcın eti": ["A", "AB"], "Kaz eti": ["0"], "Koyun eti": ["AB"], "Kuzu eti": ["AB"],
+    "Ördek eti": ["A"], "Tavşan eti": ["AB"], "Alabalık (dere)": ["0", "B"], "Kalamar": ["0"],
+    "Havyar": ["0"], "Barlam (berlam)": ["AB"], "Uskumru": ["0"], "Hurma": ["0"], "Karpuz / suyu": ["AB"],
+    "Misket limonu": ["A"], "Muz": ["AB"], "Yaban mersini": ["0"], "Balkabağı": ["AB"], "Kereviz / suyu": ["A"],
+    "Lahana suyu": ["0"], "Kültür mantarı": ["A"], "Marul": ["0"], "Patlıcan": ["0"], "Pırasa": ["0"],
+    "Sarımsak": ["0"], "Arpa": ["0", "B"], "Yulaf unu": ["0"], "Yulaf kepeği / yulaf ezmesi": ["A"],
+    "Bakla": ["A"], "Soya sütü": ["B"], "Yerfıstığı yağı": ["AB"], "Meyan kökü": ["AB"], "Yeşil çay": ["0"],
+    "Soya sosu": ["B"], "Arpa maltı": ["A"],
+}
 
 def main():
     kat_ad = {k: (ad, emo) for (_, _, k, ad, emo) in KATEGORILER}
@@ -313,6 +331,53 @@ def main():
         if anahtar not in adlar:
             raise SystemExit(f"Eş anlam/not anahtarı bulunamadı: {anahtar}")
 
+    # ---------- D'Adamo ("Eat Right for Your Type") karşılaştırması ----------
+    # d = [0, A, B, AB]: her grup için anahtarlar sırayla taranır, o grubu içeren ilk anahtar kazanır.
+    import sys
+    sys.path.insert(0, BURASI)   # -I kipinde betiğin klasörü yolda değildir
+    from dadamo_eslesme import ESLE, YENI, NOT_D
+    siniflar = json.load(open(os.path.join(BURASI, "dadamo_siniflar.json"), encoding="utf-8"))
+
+    def dval(anahtarlar, kimin):
+        for a in anahtarlar:
+            if a not in siniflar:
+                raise SystemExit(f"[{kimin}] D'Adamo anahtarı yok: {a}")
+        return [next((siniflar[a][g] for a in anahtarlar if g in siniflar[a]), None)
+                for g in ("0", "A", "B", "AB")]
+
+    for anahtar in list(ESLE) + list(NOT_D):
+        if anahtar not in adlar:
+            raise SystemExit(f"D'Adamo eşleştirmesindeki besin bizde yok: {anahtar}")
+    for anahtar in TABLO_CELISKI:
+        if anahtar not in adlar:
+            raise SystemExit(f"Çelişki listesindeki besin yok: {anahtar}")
+    for o in cikti:
+        if o["ad"] in TABLO_CELISKI:
+            o["bc"] = TABLO_CELISKI[o["ad"]]
+        if o["ad"] in ESLE:
+            o["d"] = dval(ESLE[o["ad"]], o["ad"])
+        if o["ad"] in NOT_D:
+            o["nd"] = NOT_D[o["ad"]]
+    kullanilan = {a for v in ESLE.values() for a in v}
+    for (k, ad, anahtarlar, es) in YENI:
+        if ad in adlar:
+            raise SystemExit(f"Yeni D'Adamo besini zaten var: {ad}")
+        adlar.add(ad)
+        o = {"ad": ad, "k": k, "en": anahtarlar[0].split("|", 1)[1], "g": [None] * 4, "m": False,
+             "dk": True, "d": dval(anahtarlar, ad)}
+        if es:
+            o["es"] = es
+        cikti.append(o)
+        kullanilan.update(anahtarlar)
+    # Hiçbir besine bağlanmamış D'Adamo kayıtları (bilinçli olarak eklenmeyenler) raporlansın
+    disarida = sorted(set(siniflar) - kullanilan)
+    with open(os.path.join(BURASI, "dadamo_eklenmeyenler.txt"), "w", encoding="utf-8") as f:
+        f.write("# D'Adamo listelerinde olup uygulamaya bağlanmayan kayıtlar (domuz, alkol, Türkiye'de bulunmayan ürünler vb.)\n")
+        for a in disarida:
+            f.write(a + "  " + "".join(siniflar[a].get(g, "-") for g in ("0", "A", "B", "AB")) + "\n")
+    esli = sum(1 for o in cikti if "d" in o and not o.get("dk"))
+    print(f"D'Adamo: {esli} besin eşleşti, {len(YENI)} yeni besin eklendi, {len(disarida)} kayıt bağlanmadı")
+
     sira = [k for (_, _, k, _, _) in KATEGORILER] + list(KATEGORI_EK)
     kat_liste = [{"id": k, "ad": kat_ad[k][0], "emoji": kat_ad[k][1]} for k in sira]
 
@@ -321,8 +386,9 @@ def main():
     with open(hedef, "w", encoding="utf-8") as f:
         f.write("// OTOMATİK ÜRETİLDİ: araclar/veri_olustur.py — elle düzenlemeyin.\n")
         f.write("// g dizisi sırası: [0, A, B, AB]  |  s=şifa, y=yenilebilir, z=zararlı, null=kitapta bilgi yok\n")
-        f.write("// es=eş anlamlı adlar (aramada kullanılır), not=açıklama notu\n")
+        f.write("// es=eş anlamlı adlar (aramada kullanılır), not=açıklama notu, bc=Bulut tablosunun kendi metniyle çeliştiği gruplar\n")
         f.write("// m=true -> kaynak kitabın metni (6. bölüm); aksi halde kitabın sonundaki renkli tablo\n")
+        f.write("// d=[0,A,B,AB] D'Adamo (Eat Right for Your Type) sınıfı, nd=D'Adamo notu, dk=true -> yalnız D'Adamo kaynaklı besin\n")
         f.write("const KATEGORILER = " + json.dumps(kat_liste, ensure_ascii=False) + ";\n")
         f.write("const BESINLER = [\n")
         for b in cikti:

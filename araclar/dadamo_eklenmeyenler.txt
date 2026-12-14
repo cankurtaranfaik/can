@@ -1,0 +1,72 @@
+# D'Adamo listelerinde olup uygulamaya bağlanmayan kayıtlar (domuz, alkol, Türkiye'de bulunmayan ürünler vb.)
+baharat|arrowroot  yyyy
+baharat|cream of tartar  yyyy
+baharat|garlic  ysyy
+baharat|pimento  yyyy
+baharat|rapadura  y---
+baharat|tapioca  ---z
+baharat|wine  -z--
+bakliyat|aduki beans  sszz
+bakliyat|red beans  -z-s
+cay|dong quai  -y--
+cay|dong quai (chinese angelica)  y-yy
+cay|golden seal  zyzy
+cay|horehound  yyyy
+cay|sarsaparilla  syyy
+cay|scullcap  yyzz
+cay|spearmint  yyyy
+cay|stone root  -s--
+deniz|lemon sole  y---
+deniz|red fish  y-ss
+deniz|snapper  syyy
+et|bacon  zzzz
+et|ham  zzzz
+et|pork  zzzz
+icecek|lager  yzyy
+icecek|red wine  -s--
+icecek|white wine  -y--
+icecek|wine--red, rose, white  y---
+icecek|wine--red, white  --yy
+meyvesuyu|apple cider  zyyy
+meyvesuyu|tomato water (with lemon)  y---
+meyve|boysenberries  yyyy
+sebze|broad beans  yzsz
+sebze|coriander  yyyy
+sebze|dill  y-y-
+sebze|jicama beans  -yyy
+sebze|mushrooms--maitake  ---s
+sebze|yicama beans  y---
+sos|jelly (from acceptable fruits  y-yy
+sos|jelly (from acceptable fruits)  -y--
+sos|worcestershire sauce  yzyz
+sut|fromage frais  zzyy
+sut|good dairy alternatives  ys-y
+sut|jarlsburg cheese  zzyy
+sut|munster cheese  zzyy
+sut|neufachatel cheese  zzyy
+sut|provolone cheese  zzyz
+sut|quark  -yyy
+sut|sherbet  -zyz
+tahil|bagels  z-zy
+tahil|buckwheat flour  yszz
+tahil|corn muffins  zyzz
+tahil|english muffins  zz--
+tahil|fin crisps  yyss
+tahil|graham flour  zyyy
+tahil|grape nuts  zzy-
+tahil|hi-protein bread  --yy
+tahil|ideal flat bread  --yy
+tahil|matzos  zz-y
+tahil|millet bread  yyss
+tahil|oat bran muffins  zyyy
+tahil|pumpernickel bread  zzyy
+tahil|rye crisps  yyzs
+tahil|ryeberry  ---s
+tahil|ryvita crispbreads  yyzs
+tahil|self-raising flour  zzyy
+tahil|shredded wheat  zzzy
+tahil|spinach flour  -z--
+tahil|spinach pasta  z-y-
+tahil|sprouted-wheat flour  zy-s
+tahil|wasa bread  yyss
+tahil|wheat bran muffins  zzzy
