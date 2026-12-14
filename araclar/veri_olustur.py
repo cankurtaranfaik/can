@@ -10,7 +10,7 @@ Kan grubu sırası her yerde: 0, A, B, AB
 
 Kullanım:  python -I veri_olustur.py
 """
-import json, os
+import json, os, re
 from pathlib import Path
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -417,6 +417,20 @@ EN_DUZELT = {
     "Badem özü": "Almond Extract",
 }
 
+# 9) Yalnız D'Adamo kaynaklı besinlerin İngilizce adı: kitabın ham anahtarından okunur biçim.
+#    "herring--pickled" -> "Herring (Pickled)"; kitaptaki yazım hataları elle düzeltilir.
+EN_YENI = {"Minekop (croaker)": "Croaker"}
+
+def en_guzel(ad, anahtar):
+    if ad in EN_YENI:
+        return EN_YENI[ad]
+    metin = anahtar.split("|", 1)[1]
+    if "--" in metin:
+        bas, ek = metin.split("--", 1)
+        metin = f"{bas} ({ek})"
+    metin = metin[:1].upper() + metin[1:]                        # cümle düzeni: yalnız ilk harf
+    return re.sub(r"\((\w)", lambda m: "(" + m.group(1).upper(), metin)   # ve parantez içinin ilk harfi
+
 def main():
     kat_ad = {k: (ad, emo) for (_, _, k, ad, emo) in KATEGORILER}
     kat_ad.update(KATEGORI_EK)
@@ -511,7 +525,7 @@ def main():
         if ad in adlar:
             raise SystemExit(f"Yeni D'Adamo besini zaten var: {ad}")
         adlar.add(ad)
-        o = {"ad": ad, "k": k, "en": anahtarlar[0].split("|", 1)[1], "g": [None] * 4, "m": False,
+        o = {"ad": ad, "k": k, "en": en_guzel(ad, anahtarlar[0]), "g": [None] * 4, "m": False,
              "dk": True, "d": dval(anahtarlar, ad)}
         if es:
             o["es"] = es

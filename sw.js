@@ -1,7 +1,7 @@
 // Service Worker: uygulamayı çevrimdışı çalıştırır.
 // ÖNEMLİ: Dosyaları her güncellediğinizde SURUM değerini artırın (kan-v2, kan-v3 ...),
 // yoksa telefonlar eski önbelleği göstermeye devam eder.
-const SURUM = "kan-v7";
+const SURUM = "kan-v8";
 const DOSYALAR = [
   "./",
   "index.html",

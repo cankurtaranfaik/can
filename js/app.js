@@ -228,7 +228,7 @@ function etiketler(b) {
   if (b.k === "sut" && !/yumurta/.test(n)) e.add("sut");
   if (b.k === "sut" && YOGURT.test(n)) e.add("yogurt");
   // Nişasta: bütün tahıllar (ekmek, pirinç, makarna, bulgur, kinoa…) ve patates
-  if (b.k === "tahil" || (b.k === "sebze" && /patates/.test(n))) e.add("hamur");
+  if ((b.k === "tahil" && !/sutu/.test(n)) || (b.k === "sebze" && /patates/.test(n))) e.add("hamur");   // "pirinç sütü" içecek, nişasta sayılmaz
   if (b.k === "bakliyat" && !/soya (sutu|peyniri)/.test(n)) e.add("bakliyat");
   if (b.k === "meyve" && !MEYVE_DEGIL.test(n)) e.add("meyve");
   return e;
@@ -435,6 +435,10 @@ function cizHakkinda() {
 }
 
 // ---------- Besin detayı (alt sayfa) ----------
+// Detay kapanınca odağın döneceği öğe. Metin kutusuysa geri verilmez (iPhone'da klavye yeniden açılmasın).
+let detayOncekiOdak = null;
+const METIN_KUTUSU = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+
 function detayAc(i) {
   const b = BESINLER[i];
   $("#detay").innerHTML = `
@@ -456,18 +460,20 @@ function detayAc(i) {
     <p class="soluk">“Bilgi yok”: o kitap bu besin için o kan grubuna bir şey söylemiyor.</p>
     <button class="birincil" data-ogune="${i}">🍽️ Öğüne ekle</button>
     <button class="kapat" id="detay-kapat">Kapat</button>`;
-  detayOncekiOdak = document.activeElement;            // kapanınca odağı geri vermek için
+  const aktif = document.activeElement;
+  if (METIN_KUTUSU(aktif)) aktif.blur();                // açık klavyeyi kapat
+  detayOncekiOdak = METIN_KUTUSU(aktif) ? null : aktif; // kapanınca odağı geri vermek için
   $("#detay").hidden = false;
   document.body.style.overflow = "hidden";              // arka plan kaymasın
   const baslik = $("#detay-ad"); baslik.setAttribute("tabindex", "-1"); baslik.focus();
   $("#perde").hidden = false;
 }
-let detayOncekiOdak = null;
 function detayKapat() {
   if ($("#detay").hidden) return;
   $("#detay").hidden = true; $("#perde").hidden = true;
   document.body.style.overflow = "";
   if (detayOncekiOdak && document.contains(detayOncekiOdak)) detayOncekiOdak.focus();
+  else if (document.activeElement && $("#detay").contains(document.activeElement)) document.activeElement.blur();  // gizli öğede odak kalmasın
 }
 
 /** Detay sayfasında bir kaynağın 4 grup değerini gösteren satır (değer yoksa "listede yok" yazar) */

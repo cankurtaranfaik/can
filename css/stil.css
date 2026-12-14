@@ -78,7 +78,7 @@ main { padding: 12px 16px 24px; max-width: 720px; margin: 0 auto; }
 .liste li { display: flex; align-items: center; gap: 10px; padding: 11px 14px;
   border-bottom: .5px solid var(--cizgi); cursor: pointer; }
 .liste li:last-child { border-bottom: 0; }
-.liste li:active { background: var(--zemin); }
+.liste li:not(.bilgi-satir):active { background: var(--zemin); }
 .liste .emo { font-size: 20px; width: 26px; text-align: center; flex: none; }
 .liste .ad { flex: 1; min-width: 0; }
 .liste .ad small { display: block; color: var(--soluk); font-size: 12px; }
