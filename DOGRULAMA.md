@@ -65,3 +65,142 @@ Kullanıcı kararıyla **D'Adamo referans** kabul edildi: Bulut'un renkli tablos
 
 ## 9. Kitaptan eklenen diğer bilgiler (`js/dadamo.js`, Türkçe özet)
 Her kan grubu için profil, güçlü/zayıf yanlar, sağlık riskleri, kilo aldıran/verdiren besinler, porsiyon ve haftalık sıklık tablosu (Avrupa kökenli değerler esas, Afrika/Asya parantez içinde), takviyeler (hekim uyarısıyla) ve egzersiz programı; tüm gruplar için soru-cevap bölümünden 12 genel öneri. Yumurta O/B/AB listelerinde sınıflandırılmadığı için porsiyon tablosundaki sıklık not olarak verildi.
+
+## 10. Eksiksiz doğrulama (D'Adamo verisi)
+- Kitaptan ayrıştırılan **1887 sınıflandırmanın tamamı** (600 besin × kan grupları) ayrıştırıcıdan bağımsız ikinci bir yöntemle (her besin satırından geriye doğru en yakın liste başlığı) kontrol edildi: **1887/1887 uyuştu, hata yok.**
+
+## 11. Bulut ↔ D'Adamo farklarının tam listesi (119 hücre)
+Her farklı hücre için Bulut'un kendi metnindeki (6. bölüm) listelere bakıldı (kelime sınırlı eşleşme):
+- **a — tablo hatası:** Bulut'un metni D'Adamo ile aynı → 39 hücre (35 besin); uygulamada 🖨️ notu.
+- **b — bilinçli fark:** Bulut'un metni kendi tablosuyla aynı → 23 hücre.
+- **c — Bulut metninde yok** → 39 hücre.
+- **metin birden çok listede** (Bulut'un iç tutarsızlığı) → 18 hücre.
+Uygulama tüm bu hücrelerde referans olarak D'Adamo değerini gösterir; Bulut değeri detayda karşılaştırma olarak görünür.
+
+| Besin | Grup | Bulut tablosu | D'Adamo | Değerlendirme |
+|---|---|---|---|---|
+| Bıldırcın eti | 0 | zararlı | yenilebilir | c · Bulut metninde yok |
+| Bıldırcın eti | A | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Bıldırcın eti | AB | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Kaz eti | 0 | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Koyun eti | AB | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Kuzu eti | AB | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Ördek eti | A | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Tavşan eti | AB | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Alabalık (dere) | 0 | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Alabalık (dere) | A | yenilebilir | şifa | metin birden çok listede: şifa+yenilebilir |
+| Alabalık (dere) | B | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Alabalık (dere) | AB | zararlı | şifa | metin birden çok listede: yenilebilir |
+| Kalamar | 0 | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Deniz alası (deniz alabalığı) | B | zararlı | şifa | c · Bulut metninde yok |
+| Deniz alası (deniz alabalığı) | AB | zararlı | şifa | c · Bulut metninde yok |
+| Dil balığı | B | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Havyar | 0 | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Havyar | B | şifa | yenilebilir | c · Bulut metninde yok |
+| Kum midyesi (deniz kulağı) | 0 | zararlı | yenilebilir | c · Bulut metninde yok |
+| Levrek (deniz) | 0 | şifa | yenilebilir | c · Bulut metninde yok |
+| Lüfer | 0 | yenilebilir | şifa | c · Bulut metninde yok |
+| Barlam (berlam) | 0 | yenilebilir | şifa | c · Bulut metninde yok |
+| Barlam (berlam) | AB | zararlı | şifa | a · tablo hatası (metin = D'Adamo) |
+| Midye | B | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Sardalya | 0 | yenilebilir | şifa | c · Bulut metninde yok |
+| Somon | 0 | yenilebilir | şifa | metin birden çok listede: zararlı |
+| Somon | B | şifa | yenilebilir | metin birden çok listede: zararlı |
+| Somon | AB | şifa | yenilebilir | metin birden çok listede: zararlı |
+| Uskumru | 0 | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Ekşi krema / şanti (az yağlı) | A | yenilebilir | zararlı | c · Bulut metninde yok |
+| Ekşi krema / şanti (az yağlı) | AB | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Yoğurt | AB | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Ananas | AB | şifa | yenilebilir | metin birden çok listede: zararlı |
+| Böğürtlen / suyu | A | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Çilek / suyu | 0 | yenilebilir | zararlı | c · Bulut metninde yok |
+| Greyfurt | AB | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Hurma | 0 | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Karpuz / suyu | B | şifa | yenilebilir | c · Bulut metninde yok |
+| Karpuz / suyu | AB | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Kavun (kantalup) | A | yenilebilir | zararlı | metin birden çok listede: şifa+zararlı |
+| Kiraz / Vişne | 0 | şifa | yenilebilir | metin birden çok listede: şifa+yenilebilir |
+| Kivi | 0 | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Kivi | AB | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Kızılcık | A | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Limon / limon suyu | AB | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Mango / suyu | 0 | şifa | yenilebilir | metin birden çok listede: şifa+yenilebilir |
+| Misket limonu | A | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Muz | 0 | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Muz | AB | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Portakal / suyu | AB | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Guava / suyu | 0 | şifa | yenilebilir | c · Bulut metninde yok |
+| Yaban mersini | 0 | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Yaban mersini | A | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Balkabağı | AB | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Havuç | A | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Salatalık (hıyar) | 0 | zararlı | yenilebilir | metin birden çok listede: yenilebilir+zararlı |
+| Salatalık suyu | 0 | zararlı | yenilebilir | c · Bulut metninde yok |
+| Kapari | 0 | zararlı | yenilebilir | c · Bulut metninde yok |
+| Kapari | A | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Kereviz / suyu | A | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Lahana (beyaz / kırmızı / Çin) | 0 | yenilebilir | zararlı | metin birden çok listede: şifa+zararlı |
+| Lahana suyu | 0 | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Mantar (genel) | AB | zararlı | yenilebilir | c · Bulut metninde yok |
+| Kültür mantarı | A | şifa | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Shiitake mantarı | A | zararlı | yenilebilir | c · Bulut metninde yok |
+| Shiitake mantarı | AB | zararlı | yenilebilir | c · Bulut metninde yok |
+| Marul | 0 | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Patlıcan | 0 | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Pırasa | 0 | zararlı | şifa | a · tablo hatası (metin = D'Adamo) |
+| Rezene | A | şifa | yenilebilir | c · Bulut metninde yok |
+| Sarımsak | 0 | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Turşu (tuzlu suda) | A | yenilebilir | zararlı | c · Bulut metninde yok |
+| Zencefil | 0 | şifa | yenilebilir | metin birden çok listede: yenilebilir+şifa |
+| Zencefil | B | şifa | yenilebilir | metin birden çok listede: yenilebilir+şifa |
+| Arpa | 0 | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Arpa | B | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Esmer buğday | A | yenilebilir | zararlı | metin birden çok listede: şifa |
+| Esmer buğday | AB | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Beyaz un ürünleri | A | yenilebilir | zararlı | c · Bulut metninde yok |
+| Horoz ibiği tohumu (amarant) | AB | şifa | yenilebilir | c · Bulut metninde yok |
+| İrmik ürünleri / makarna | A | yenilebilir | zararlı | c · Bulut metninde yok |
+| Pirinç keki / unu | A | yenilebilir | şifa | c · Bulut metninde yok |
+| Yulaf unu | 0 | yenilebilir | zararlı | a · tablo hatası (metin = D'Adamo) |
+| Yulaf kepeği / yulaf ezmesi | A | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Bakla | A | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Bakla | AB | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Barbunya | 0 | zararlı | şifa | b · Bulut bilinçli farklı (metin = tablo) |
+| Taze fasulye | A | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Soya fasulyesi | 0 | yenilebilir | zararlı | b · Bulut bilinçli farklı (metin = tablo) |
+| Soya sütü | B | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Ayçiçeği çekirdeği | 0 | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Ceviz | A | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Kestane | 0 | zararlı | yenilebilir | metin birden çok listede: yenilebilir+zararlı |
+| Susam yağı | A | yenilebilir | zararlı | c · Bulut metninde yok |
+| Yerfıstığı yağı | B | yenilebilir | zararlı | c · Bulut metninde yok |
+| Yerfıstığı yağı | AB | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Acı toz biber | 0 | yenilebilir | şifa | c · Bulut metninde yok |
+| Acı toz biber | AB | yenilebilir | zararlı | c · Bulut metninde yok |
+| Hardal tozu | A | şifa | yenilebilir | c · Bulut metninde yok |
+| Meyan kökü | AB | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Tarçın | 0 | yenilebilir | zararlı | c · Bulut metninde yok |
+| Vanilya | 0 | yenilebilir | zararlı | c · Bulut metninde yok |
+| Yeşil çay | 0 | şifa | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Kahve | AB | zararlı | şifa | c · Bulut metninde yok |
+| Hardal (sirkeli, unlu) | 0 | zararlı | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Hardal (sirkeli, unlu) | A | zararlı | yenilebilir | metin birden çok listede: yenilebilir+şifa |
+| Hardal (sirkeli, unlu) | AB | zararlı | yenilebilir | metin birden çok listede: şifa |
+| Mayonez (hazır) | 0 | yenilebilir | zararlı | c · Bulut metninde yok |
+| Elma sirkesi | 0 | yenilebilir | zararlı | c · Bulut metninde yok |
+| Elma sirkesi | AB | zararlı | yenilebilir | c · Bulut metninde yok |
+| Soya sosu | B | zararlı | yenilebilir | a · tablo hatası (metin = D'Adamo) |
+| Miso (tofu türü) | B | zararlı | yenilebilir | c · Bulut metninde yok |
+| Arpa maltı | A | yenilebilir | şifa | a · tablo hatası (metin = D'Adamo) |
+| Mısır şurubu | 0 | zararlı | yenilebilir | c · Bulut metninde yok |
+| Mısır şurubu | A | zararlı | yenilebilir | c · Bulut metninde yok |
+| Maydanoz | A | şifa | yenilebilir | metin birden çok listede: şifa+yenilebilir |
+| Adaçayı çayı | AB | şifa | yenilebilir | c · Bulut metninde yok |
+| Çilek yaprağı çayı | AB | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+| Demirhindi | 0 | şifa | yenilebilir | b · Bulut bilinçli farklı (metin = tablo) |
+
+## 12. Kitabın okunan ama bilerek eklenmeyen kısımları
+- **1. kısım (s. 10–44, teori):** kan gruplarının kökeni, antijen/antikor, lektinler. Uygulamaya yalnızca kısa bir özet (Hakkında) eklendi.
+- **3. kısım (s. 185–241, tıbbi):** reçetesiz ilaçların bitkisel alternatifleri, aşı ve antibiyotik hassasiyetleri, ameliyat öncesi vitamin protokolü, hastalıklar ve kanser. Güncel tıbbi kılavuzlarla çelişen ve zarar verebilecek öneriler içerdiği için (ör. gebelerde grip aşısından kaçınma, ameliyat öncesi 30.000 IU A vitamini, penisilinden kaçınma) **uygulamaya alınmadı.**
+- **Örnek menüler ve tarifler:** kitaba özgü telifli içerik olduğu için alınmadı.
+- **Kişilik bölümleri:** kitabın kendisi bilimsel olmadığını belirttiği için alınmadı.

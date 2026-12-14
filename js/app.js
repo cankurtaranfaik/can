@@ -397,6 +397,15 @@ function cizHakkinda() {
       <p class="soluk">“Bilgi yok”: kitap o kan grubu için bir şey söylemiyor.</p>
     </div>
     <div class="kart">
+      <h3 style="margin-top:0">🧬 D'Adamo'nun temel fikri</h3>
+      <p>Kitaba göre kan grupları insanlık tarihinde sırayla ortaya çıktı: 0 en eski avcı-toplayıcıların, A tarıma geçen yerleşik toplulukların, B göçebe toplulukların, AB ise A ile B'nin karışımıyla ortaya çıkan en yeni gruptur.</p>
+      <p>Besinlerde bulunan <b>lektin</b> adlı proteinler bazı kan gruplarının hücreleriyle tepkimeye girip onları kümeleştirir (aglütinasyon), diğerlerinde girmez. D'Adamo bu yüzden aynı besinin bir grup için “ilaç” (şifa), başka bir grup için “zehir” (zararlı) olabileceğini, nötr besinlerin ise sadece “besin” olduğunu savunur. Bu iddia bilimsel olarak kanıtlanmamıştır (aşağıdaki uyarıya bakın).</p>
+    </div>
+    <div class="kart">
+      <h3 style="margin-top:0">🚫 Bilerek dahil edilmeyenler</h3>
+      <p>D'Adamo'nun kitabının ilaç, aşı, antibiyotik, ameliyat ve hastalık tedavisi bölümleri (s. 185–241) okunmuş fakat uygulamaya <b>alınmamıştır</b>: bu öneriler (ör. gebelerde grip aşısından kaçınma, yüksek doz A vitamini) güncel tıbbi kılavuzlarla çelişir ve zarar verebilir. Bu konularda yalnızca hekiminizin önerilerine uyun. Domuz ürünleri ve alkollü içkiler de besin listesine eklenmemiştir.</p>
+    </div>
+    <div class="kart">
       <h3 style="margin-top:0">⚕️ Önemli uyarı</h3>
       <p>${kac(UYARI_METNI)}</p>
     </div>

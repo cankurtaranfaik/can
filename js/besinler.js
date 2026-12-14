@@ -1,6 +1,6 @@
 // OTOMATİK ÜRETİLDİ: araclar/veri_olustur.py — elle düzenlemeyin.
 // g dizisi sırası: [0, A, B, AB]  |  s=şifa, y=yenilebilir, z=zararlı, null=kitapta bilgi yok
-// es=eş anlamlı adlar (aramada kullanılır), not=açıklama notu
+// es=eş anlamlı adlar (aramada kullanılır), not=açıklama notu, bc=Bulut tablosunun kendi metniyle çeliştiği gruplar
 // m=true -> kaynak kitabın metni (6. bölüm); aksi halde kitabın sonundaki renkli tablo
 // d=[0,A,B,AB] D'Adamo (Eat Right for Your Type) sınıfı, nd=D'Adamo notu, dk=true -> yalnız D'Adamo kaynaklı besin
 const KATEGORILER = [{"id": "et", "ad": "Et ve kümes hayvanları", "emoji": "🥩"}, {"id": "balik", "ad": "Balık ve deniz ürünleri", "emoji": "🐟"}, {"id": "sut", "ad": "Süt ürünleri ve yumurta", "emoji": "🧀"}, {"id": "meyve", "ad": "Meyveler ve meyve suları", "emoji": "🍎"}, {"id": "sebze", "ad": "Sebzeler", "emoji": "🥦"}, {"id": "tahil", "ad": "Tahıllar ve unlu ürünler", "emoji": "🌾"}, {"id": "bakliyat", "ad": "Baklagiller", "emoji": "🫘"}, {"id": "kuruyemis", "ad": "Kuruyemiş ve tohumlar", "emoji": "🥜"}, {"id": "yag", "ad": "Yağlar", "emoji": "🫒"}, {"id": "baharat", "ad": "Baharatlar", "emoji": "🌿"}, {"id": "icecek", "ad": "İçecekler", "emoji": "☕"}, {"id": "sos", "ad": "Çeşniler ve soslar", "emoji": "🧂"}, {"id": "tatli", "ad": "Tatlandırıcılar", "emoji": "🍯"}, {"id": "cay", "ad": "Bitki çayları", "emoji": "🍵"}];
@@ -139,7 +139,7 @@ const BESINLER = [
   {"ad": "Mandalina / suyu", "k": "meyve", "en": "Tangerine/ Tangerine Juice", "g": ["z", "z", "y", "y"], "m": false, "d": ["z", "z", "y", "y"]},
   {"ad": "Mango / suyu", "k": "meyve", "en": "Mango/Mango Juice", "g": ["s", "z", "y", "z"], "m": false, "d": ["y", "z", "y", "z"]},
   {"ad": "Misket limonu", "k": "meyve", "en": "Lime/Lime Juice", "g": ["y", "s", "y", "y"], "m": false, "bc": ["A"], "d": ["y", "y", "y", "y"]},
-  {"ad": "Muz", "k": "meyve", "en": "Banana", "g": ["s", "z", "s", "y"], "m": false, "bc": ["AB"], "d": ["y", "z", "s", "z"]},
+  {"ad": "Muz", "k": "meyve", "en": "Banana", "g": ["s", "z", "s", "y"], "m": false, "bc": ["0", "AB"], "d": ["y", "z", "s", "z"]},
   {"ad": "Nar / suyu", "k": "meyve", "en": "Pomegranate", "g": ["y", "y", "z", "z"], "m": false, "d": ["y", "y", "z", "z"]},
   {"ad": "Papaya / suyu", "k": "meyve", "en": "Papaya/Juice", "g": ["y", "z", "s", "y"], "m": false, "d": ["y", "z", "s", "y"]},
   {"ad": "Portakal / suyu", "k": "meyve", "en": "Orange/Orange Juice", "g": ["z", "z", "y", "z"], "m": false, "d": ["z", "z", "y", "y"]},
@@ -271,7 +271,7 @@ const BESINLER = [
   {"ad": "Badem peyniri", "k": "kuruyemis", "en": "Alm ond Cheese Alm ond Milk Alm ond/ Almond Butter", "g": ["y", "y", "y", "y"], "m": false},
   {"ad": "Badem sütü", "k": "kuruyemis", "en": "Alm ond Cheese Alm ond Milk Alm ond/ Almond Butter", "g": ["y", "y", "y", "y"], "m": false},
   {"ad": "Badem", "k": "kuruyemis", "en": "Alm ond Cheese Alm ond Milk Alm ond/ Almond Butter", "g": ["y", "y", "y", "y"], "m": false, "d": ["y", "y", "y", "y"]},
-  {"ad": "Ceviz", "k": "kuruyemis", "en": "Walnut (English)", "g": ["s", "s", "y", "s"], "m": false, "d": ["s", "y", "y", "s"]},
+  {"ad": "Ceviz", "k": "kuruyemis", "en": "Walnut (English)", "g": ["s", "s", "y", "s"], "m": false, "bc": ["A"], "d": ["s", "y", "y", "s"]},
   {"ad": "Kara ceviz", "k": "kuruyemis", "en": "Walnut (Black)", "g": ["s", "s", "s", "s"], "m": false},
   {"ad": "Amerikan cevizi (hickory)", "k": "kuruyemis", "en": "Hickory", "g": ["y", "y", "y", "y"], "m": false, "d": ["y", "y", "y", "y"]},
   {"ad": "Çam fıstığı", "k": "kuruyemis", "en": "Pine Nut (Pignola)", "g": ["y", "y", "z", "y"], "m": false, "d": ["y", "y", "z", "y"]},
