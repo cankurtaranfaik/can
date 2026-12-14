@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Bizim besinler (js/besinler.js, kitabın tablosundaki İngilizce adlar) ile D'Adamo listelerini
-(dadamo_ayristir.py çıktısı) eşleştirir.
+(dadamo_ayristir.py veya dadamo_siniflar.json; anahtarlar "grup|besin") eşleştirir.
 
 Eşleştirme sırası (ilk tutan kazanır):
   1) elle verilen eşleşme (ELLE sözlüğü)
@@ -17,7 +17,8 @@ BURASI = os.path.dirname(os.path.abspath(__file__))
 
 
 def bizim_besinler():
-    js = open(os.path.join(BURASI, "..", "js", "besinler.js"), encoding="utf-8").read()
+    with open(os.path.join(BURASI, "..", "js", "besinler.js"), encoding="utf-8") as f:
+        js = f.read()
     return [json.loads(satir.strip().rstrip(",")) for satir in js.splitlines() if satir.strip().startswith('{"ad"')]
 
 
@@ -39,7 +40,12 @@ ELLE = {}
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # -I kipinde PYTHONIOENCODING yok sayılır
-    dad = json.load(open(sys.argv[1], encoding="utf-8"))
+    with open(sys.argv[1], encoding="utf-8") as f:
+        dad = json.load(f)                         # anahtarlar "grup|besin" biçiminde
+    # besin adı (| sonrası) -> o adı taşıyan tam anahtarlar (aynı ad farklı gruplarda geçebilir)
+    ada_gore = {}
+    for k in dad:
+        ada_gore.setdefault(k.split("|", 1)[1], []).append(k)
     hedef = sys.argv[2]
     bizim = bizim_besinler()
     eslesme, kullanilan = {}, set()
@@ -49,9 +55,10 @@ def main():
         if not b["en"]:
             continue
         for v in sorted(varyantlar(b["en"]), key=len, reverse=True):
-            if v in dad:
-                eslesme[b["ad"]] = v; kullanilan.add(v); break
-    json.dump(eslesme, open(os.path.join(hedef, "eslesme.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            if v in ada_gore:
+                eslesme[b["ad"]] = ada_gore[v][0]; kullanilan.update(ada_gore[v]); break
+    with open(os.path.join(hedef, "eslesme.json"), "w", encoding="utf-8") as f:
+        json.dump(eslesme, f, ensure_ascii=False, indent=1)
 
     G = ["0", "A", "B", "AB"]
     ayni = fark = 0
@@ -74,7 +81,8 @@ def main():
     print(f"\n=== D'Adamo'da olup bizde eşleşmeyen ({len(eksik)}) ===")
     for k in eksik:
         d = dad[k]
-        print(f"  {k} | {d['grup']} | " + " ".join(f"{g}:{d.get(g, '-')}" for g in G))
+        grup, ad = k.split("|", 1)
+        print(f"  {ad} | {grup} | " + " ".join(f"{g}:{d.get(g, '-')}" for g in G))
 
 
 if __name__ == "__main__":

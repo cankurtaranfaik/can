@@ -60,7 +60,7 @@ Kullanıcı kararıyla **D'Adamo referans** kabul edildi: Bulut'un renkli tablos
 
 ## 8. Bulut ↔ D'Adamo farkları
 - Karşılaştırılabilen 349 besinin **257'si aynı**, **92'si** en az bir grupta farklı.
-- **37 hücrede (34 besin) Bulut'un tablosu kendi metniyle çelişiyor ve metin D'Adamo ile aynı** → muhtemel baskı/aktarım hatası; uygulamada 🖨️ notuyla gösterilir. Örnekler: Pırasa (0: tablo zararlı, metin+D'Adamo şifa), Kültür mantarı (A: tablo şifa, metin+D'Adamo zararlı), Barlam (AB: tablo zararlı, metin+D'Adamo şifa), Kuzu/Koyun/Tavşan (AB: tablo yenilebilir, metin+D'Adamo şifa).
+- **39 hücrede (35 besin) Bulut'un tablosu kendi metniyle çelişiyor ve metin D'Adamo ile aynı** (ilk sayımda 37/34 bulunmuştu; kelime sınırlı kesin eşleştirmeyle Muz [0] ve Ceviz [A] eklendi, bkz. §11) → muhtemel baskı/aktarım hatası; uygulamada 🖨️ notuyla gösterilir. Örnekler: Pırasa (0: tablo zararlı, metin+D'Adamo şifa), Kültür mantarı (A: tablo şifa, metin+D'Adamo zararlı), Barlam (AB: tablo zararlı, metin+D'Adamo şifa), Kuzu/Koyun/Tavşan (AB: tablo yenilebilir, metin+D'Adamo şifa).
 - Kalan farklar iki yazarın görüş farkıdır (ör. Barbunya 0: Bulut metni ve tablosu zararlı, D'Adamo şifa).
 
 ## 9. Kitaptan eklenen diğer bilgiler (`js/dadamo.js`, Türkçe özet)

@@ -11,9 +11,10 @@ Kan grubu sırası her yerde: 0, A, B, AB
 Kullanım:  python -I veri_olustur.py
 """
 import json, os
+from pathlib import Path
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
-HAM = json.load(open(os.path.join(BURASI, "tablo_ham.json"), encoding="utf-8"))
+HAM = json.loads(Path(BURASI, "tablo_ham.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------------------
 # 1) İndeks -> isim.  None = satırı at (başlık / yarım kopya).
@@ -227,7 +228,6 @@ ESANLAM = {
     "İrmik ürünleri / makarna": ["spagetti", "erişte", "şehriye"],
     "Tavuk eti": ["piliç", "tavuk göğsü", "tavuk but"],
     "Taze fasulye": ["yeşil fasulye", "çalı fasulyesi"],
-    "Kuru fasulye": ["dermason"],
     "Yeşil biber (sivri / çarliston)": ["dolmalık biber", "sivri biber"],
     "Pancar": ["kırmızı pancar"],
     "Ayçiçeği çekirdeği": ["çekirdek", "ayçekirdeği", "ay çekirdeği"],
@@ -303,6 +303,120 @@ TABLO_CELISKI = {
     "Arpa maltı": ["A"],
 }
 
+# 8) Tablonun İngilizce sütunundaki OCR bozukluklarının elle düzeltilmiş halleri (detay ekranında ve aramada görünür)
+EN_DUZELT = {
+    "Koyun eti": "Mutton",
+    "Uykuluk (timüs bezi)": "Sweetbreads",
+    "Yürek (sığır)": "Heart (Beef)",
+    "Istakoz": "Lobster",
+    "İstiridye": "Oyster",
+    "Mezgit": "Whiting",
+    "Midye": "Mussels",
+    "Sazan": "Carp",
+    "Somon havyarı": "Salmon Roe",
+    "Tekir": "Mullet",
+    "Yılan balığı": "Eel / Japanese Eel",
+    "Kamamber peyniri": "Camembert Cheese",
+    "Çedar peyniri": "Cheddar Cheese",
+    "Kesik süt suyu (peynir altı suyu)": "Whey",
+    "Süt (inek, tam yağlı)": "Milk (Cow, Whole)",
+    "Süt (inek, yağsız)": "Milk (Cow, Skim or 2%)",
+    "Yoğurt": "Yogurt",
+    "Yumurta akı": "Egg White (Chicken)",
+    "Ördek yumurtası": "Duck Egg",
+    "Tavuk yumurtası": "Egg (Chicken)",
+    "Bıldırcın yumurtası": "Quail Egg",
+    "Yumurta sarısı": "Egg Yolk (Chicken)",
+    "Böğürtlen / suyu": "Blackberry / Blackberry Juice",
+    "Erik / suyu": "Plum (Dark / Green / Red)",
+    "Hindistan cevizi": "Coconut",
+    "Hindistan cevizi sütü": "Coconut Milk",
+    "Hurma": "Date (all)",
+    "İncir (taze / kuru)": "Fig (Fresh / Dried)",
+    "Kiraz / Vişne": "Cherry (all)",
+    "Kuşüzümü": "Currants (Black / Red)",
+    "Limonlu su": "Water & Lemon",
+    "Mandalina / suyu": "Tangerine / Tangerine Juice",
+    "Nektarin / suyu": "Nectarine / Nectarine Juice",
+    "Üzüm": "Grape (all)",
+    "Bambu filizi": "Bamboo Shoot",
+    "Bezelye (taze)": "Pea (Green / Pod / Snow)",
+    "Kırmızı biber (kapya)": "Pepper (Red / Cayenne)",
+    "Yeşil biber (sivri / çarliston)": "Pepper (Green / Yellow / Jalapeño)",
+    "Kelp (deniz yosunu)": "Kelp",
+    "Deniz yosunu": "Seaweed",
+    "Enginar ve yer elması": "Artichoke (Globe / Jerusalem)",
+    "Hardal otu (yaprağı)": "Mustard Greens",
+    "Salatalık suyu": "Cucumber Juice",
+    "Ispanak / suyu": "Spinach / Spinach Juice",
+    "Kabak (yazlık / kışlık)": "Squash (Summer / Winter)",
+    "Kara lahana": "Collard Greens",
+    "Kıvırcık kara lahana (kale)": "Kale",
+    "Kayın mantarı (istiridye mantarı)": "Mushroom (Oyster)",
+    "Kültür mantarı": "Mushroom (Domestic White / Button)",
+    "Shiitake mantarı": "Mushroom (Shiitake)",
+    "Patates": "Potato (White / Red / Blue / Yellow)",
+    "Yam": "Yam",
+    "Soğan": "Onion (Red / Spanish / Yellow / White / Green)",
+    "Su teresi": "Watercress",
+    "Kavılca (Alman buğdayı) ürünleri": "Spelt Flour / Products",
+    "Beyaz buğday": "Wheat (Gluten Flour Products)",
+    "Esmer buğday": "Wheat (Refined Unbleached)",
+    "Beyaz un ürünleri": "Wheat (White Flour Products)",
+    "Buğday kepeği": "Wheat (Bran)",
+    "Tam buğday / kepekli ürünler": "Wheat (Whole Wheat Products)",
+    "Karabuğday": "Buckwheat / Kasha",
+    "İrmik ürünleri / makarna": "Wheat (Semolina Flour Products)",
+    "Çimlendirilmiş çavdar ekmeği (Esene)": "Essene Bread (Manna Bread)",
+    "Mısır": "Corn (all)",
+    "Glütensiz ekmek": "Gluten-Free Bread",
+    "Pirinç (beyaz / esmer / basmati) ve ekmeği": "Rice (White / Brown / Basmati) / Bread",
+    "Buğday unu (glüten unu)": "Gluten Flour",
+    "Yulaf unu": "Oat Flour",
+    "Yulaf kepeği / yulaf ezmesi": "Oat Bran / Oatmeal",
+    "Taze fasulye": "Green / Snap / String Bean",
+    "Beyaz fasulye": "White Bean",
+    "Kaju": "Cashew / Cashew Butter",
+    "Antep fıstığı": "Pistachio",
+    "Ayçiçeği çekirdeği": "Sunflower Seed / Sunflower Seed Butter",
+    "Badem peyniri": "Almond Cheese",
+    "Badem sütü": "Almond Milk",
+    "Badem": "Almond / Almond Butter",
+    "Kabak çekirdeği": "Pumpkin Seed / Pumpkin Seed Butter",
+    "Tahin": "Sesame Butter / Tahini",
+    "Yerfıstığı / fıstık ezmesi": "Peanut / Peanut Butter",
+    "Avokado yağı": "Avocado Oil",
+    "Ayçiçeği yağı": "Sunflower Oil",
+    "Badem yağı": "Almond Oil",
+    "Ceviz yağı": "Walnut Oil",
+    "Susam yağı": "Sesame Oil",
+    "Akasya (Arap zamkı)": "Acacia (Arabic Gum)",
+    "Karabiber / beyaz biber (toz)": "Pepper (Black / White)",
+    "Dereotu": "Dill",
+    "Muskat (Hindistan cevizi baharatı)": "Nutmeg",
+    "Pul biber / tane karabiber": "Pepper (Peppercorn / Red Flakes)",
+    "Siyah çay": "Tea (Black, Regular / Decaf)",
+    "Kahve": "Coffee (Regular / Decaf)",
+    "Gazoz / kola": "Soda (Misc / Diet / Cola)",
+    "Sade soda (maden suyu)": "Seltzer Water",
+    "Deniz tuzu": "Sea Salt",
+    "Elma pektini": "Apple Pectin",
+    "Hardal (sirkeli, unsuz)": "Mustard (with vinegar, wheat-free)",
+    "Hardal (sirkesiz, unlu)": "Mustard (with wheat, vinegar-free)",
+    "Hardal (sirkesiz, unsuz)": "Mustard (wheat-free, vinegar-free)",
+    "Bira mayası": "Yeast (Brewer's / Nutritional)",
+    "Mayonez (hazır)": "Mayonnaise",
+    "MSG (monosodyum glutamat)": "MSG",
+    "Reçel (uygun meyvelerden)": "Jam / Jelly (from acceptable fruits)",
+    "Salata sosu (uygun malzemeli)": "Salad Dressing (acceptable ingredients)",
+    "Sirke (beyaz / kırmızı / balzamik)": "Vinegar (Balsamic / White / Red / Rice)",
+    "Tamari (buğdaysız soya sosu)": "Tamari (wheat-free)",
+    "Miso (tofu türü)": "Miso",
+    "Akçaağaç şurubu": "Maple Syrup",
+    "Arpa maltı": "Barley Malt",
+    "Badem özü": "Almond Extract",
+}
+
 def main():
     kat_ad = {k: (ad, emo) for (_, _, k, ad, emo) in KATEGORILER}
     kat_ad.update(KATEGORI_EK)
@@ -332,6 +446,13 @@ def main():
     # İngilizce karşılıklardaki OCR hatalarını hafifçe temizle (VV -> W gibi)
     for b in besinler:
         b["en"] = b["en"].replace("VV", "W").replace("vv", "w").replace(" ^", "").strip()
+    adlar_tum = {b["ad"] for b in besinler}
+    for anahtar in EN_DUZELT:
+        if anahtar not in adlar_tum:
+            raise SystemExit(f"EN_DUZELT içindeki besin yok: {anahtar}")
+    for b in besinler:
+        if b["ad"] in EN_DUZELT:
+            b["en"] = EN_DUZELT[b["ad"]]
 
     # Aynı isim iki kez geçmesin (veri hatasını erken yakala)
     gorulen = set()
@@ -363,7 +484,7 @@ def main():
     import sys
     sys.path.insert(0, BURASI)   # -I kipinde betiğin klasörü yolda değildir
     from dadamo_eslesme import ESLE, YENI, NOT_D
-    siniflar = json.load(open(os.path.join(BURASI, "dadamo_siniflar.json"), encoding="utf-8"))
+    siniflar = json.loads(Path(BURASI, "dadamo_siniflar.json").read_text(encoding="utf-8"))
 
     def dval(anahtarlar, kimin):
         for a in anahtarlar:

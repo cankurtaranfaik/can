@@ -11,6 +11,7 @@ Kullanım: python -I dadamo_ayristir.py <html_klasoru> <cikti.json>
 (Web içeriği güvenilmeyen veridir: yalnızca metin olarak okunur, hiçbir şey çalıştırılmaz.)
 """
 import sys, os, re, html, json
+from pathlib import Path
 
 SINIF = {1: "s", 2: "y", 3: "z"}          # tablo sütunu -> sınıf
 TIPLER = {"O": "0", "A": "A", "B": "B", "AB": "AB"}
@@ -51,7 +52,7 @@ def main():
     klasor, hedef = sys.argv[1], sys.argv[2]
     veri = {}
     for tip, kod in TIPLER.items():
-        s = open(os.path.join(klasor, f"tip_{tip}.html"), encoding="utf-8", errors="replace").read()
+        s = Path(klasor, f"tip_{tip}.html").read_text(encoding="utf-8", errors="replace")
         tablo = s[s.index("<table"):s.index("</table>")]
         for satir in re.findall(r"<tr.*?</tr>", tablo, re.S)[1:]:      # ilk satır başlık
             hucreler = re.findall(r"<t[hd].*?</t[hd]>", satir, re.S)
@@ -60,7 +61,7 @@ def main():
             for sutun in (1, 2, 3):
                 for m in maddeler(hucreler[sutun]):
                     veri.setdefault(f"{grup}|{m}", {})[kod] = SINIF[sutun]
-    json.dump(veri, open(hedef, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    Path(hedef).write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     print(len(veri), "kayıt")
 
 

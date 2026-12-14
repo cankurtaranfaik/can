@@ -10,15 +10,21 @@ const GRUP_IDX = { "0": 0, "A": 1, "B": 2, "AB": 3 };       // BESINLER[i].g diz
 const DURUM_AD = { s: "Şifa", y: "Yenilebilir", z: "Zararlı", n: "Bilgi yok" };
 const KAT = Object.fromEntries(KATEGORILER.map(k => [k.id, k]));
 
+// ---------- Güvenli depolama ----------
+// Gizli mod / kısıtlı tarayıcılarda localStorage hata fırlatabilir; uygulama çökmesin.
+function depoOku(anahtar) { try { return localStorage.getItem(anahtar); } catch (e) { return null; } }
+function depoYaz(anahtar, deger) { try { localStorage.setItem(anahtar, deger); } catch (e) { /* yoksay */ } }
+const GECERLI_GRUP = ["0", "A", "B", "AB"], GECERLI_KAYNAK = ["bulut", "dadamo"];
+
 // ---------- Uygulama durumu ----------
 const durum = {
-  grup: localStorage.getItem("kanGrubu"),   // ilk açılışta null -> kullanıcıya sorulur
+  grup: GECERLI_GRUP.includes(depoOku("kanGrubu")) ? depoOku("kanGrubu") : null,   // bozuk/eksik değer -> sor
   sekme: "ara",
   filtre: "s",
   ogun: [],                                 // öğüne eklenen besinlerin BESINLER indeksleri
   // Öncelikli kaynak: "bulut" (Can Boğazdan Çıkar) ya da "dadamo" (Eat Right for Your Type).
   // Öncelikli kaynakta bilgi yoksa diğer kaynağın değeri gösterilir (etiketle).
-  kaynak: localStorage.getItem("kaynak") || "dadamo",   // referans kitap D'Adamo (kullanıcı kararı)
+  kaynak: GECERLI_KAYNAK.includes(depoOku("kaynak")) ? depoOku("kaynak") : "dadamo",   // referans D'Adamo
 };
 const KAYNAK_AD = { bulut: "Can Boğazdan Çıkar", dadamo: "D'Adamo" };
 // Türkçe ek uyumu kaynağa göre değişir: "Çıkar'a", "D'Adamo'ya"
@@ -132,8 +138,8 @@ function besinSatiri(i, sorguN = "", es = null) {
 // ---------- Kan grubu seçimi ----------
 function grupSec(g) {
   durum.grup = g;
-  localStorage.setItem("kanGrubu", g);
-  document.querySelectorAll(".segment button").forEach(b =>
+  depoYaz("kanGrubu", g);
+  document.querySelectorAll(".ust .segment button").forEach(b =>
     b.setAttribute("aria-checked", String(b.dataset.grup === g)));
   ciz();
 }
@@ -155,7 +161,8 @@ function cizAra() {
   const q = $("#arama").value;
   const qN = normal(q);
   const sonuc = ara(q);
-  $("#ara-sonuc").innerHTML = sonuc.slice(0, 80).map(s => besinSatiri(s.i, qN, s.es)).join("");
+  $("#ara-sonuc").innerHTML = sonuc.slice(0, 80).map(s => besinSatiri(s.i, qN, s.es)).join("") +
+    (sonuc.length > 80 ? `<li class="bilgi-satir">İlk 80 sonuç gösteriliyor (toplam ${sonuc.length}). Aramayı daraltın.</li>` : "");
 
   if (q.trim() && !sonuc.length) {
     $("#ara-ozet").innerHTML = `<p class="bos">“${kac(q)}” kitabın listelerinde bulunamadı.<br>
@@ -167,7 +174,7 @@ function cizAra() {
 
   // Boş sorgu: grup özeti
   if (!durum.grup) { $("#ara-ozet").innerHTML = grupSorKarti(); return; }
-  const say = { s: 0, y: 0, z: 0 };
+  const say = { s: 0, y: 0, z: 0, n: 0 };
   BESINLER.forEach(b => { const k = durumu(b); if (say[k] !== undefined) say[k]++; });
   const G = GRUPLAR[durum.grup];
   $("#ara-ozet").innerHTML = `
@@ -181,6 +188,7 @@ function cizAra() {
         <button class="sayac y" data-git="y"><b>${say.y}</b>Yenilebilir</button>
         <button class="sayac z" data-git="z"><b>${say.z}</b>Zararlı</button>
       </div>
+      ${say.n ? `<p class="soluk">${say.n} besin için iki kitapta da bu kan grubuna ait bilgi yok.</p>` : ""}
       <p class="soluk">Bir besin adı yazın ya da yukarıdaki kutulara dokunarak listeye gidin.</p>
     </div>`;
 }
@@ -206,19 +214,23 @@ function cizListe() {
 
 // ---------- 3) ÖĞÜN KONTROLÜ ----------
 // Her besine kural denetimi için etiketler çıkar
-const KIRMIZI_ET = /dana|sığır|koyun|kuzu|keçi eti|manda|geyik|deve|ciğer|yürek|uykuluk|karışık|tavşan|böbrek|işkembe|öküz/i;
-const HAMUR = /ekme|unu|un ürün|makarna|bulgur|kuskus|irmik|buğday|glüten/i;
-const YOGURT = /yoğurt|ayran|kefir/i;
+// Kalıplar normal() ile Türkçe karakterleri sadeleştirilmiş adlara uygulanır ("İşkembe" -> "iskembe").
+// JavaScript'in /i bayrağı Türkçe "İ"yi "i" ile eşleştiremediği için bu yol seçildi.
+const KIRMIZI_ET = /dana|sigir|koyun|kuzu|keci eti|manda|geyik|ciger|yurek|uykuluk|karisik|tavsan|bobrek|iskembe|okuz/;
+const YOGURT = /yogurt|ayran|kefir/;
+const MEYVE_DEGIL = /limon|avokado/;   // limon ve avokado çeşni/sebze gibi kullanılır; "meyve ayrı" kuralına girmez
 
 function etiketler(b) {
   const e = new Set();
-  if (b.k === "et") e.add(KIRMIZI_ET.test(b.ad) ? "kirmizi" : "beyaz");
+  const n = normal(b.ad);
+  if (b.k === "et") e.add(KIRMIZI_ET.test(n) ? "kirmizi" : "beyaz");
   if (b.k === "balik") e.add("balik");
-  if (b.k === "sut" && !/yumurta/i.test(b.ad)) e.add("sut");
-  if (b.k === "sut" && YOGURT.test(b.ad)) e.add("yogurt");
-  if (b.k === "tahil" && HAMUR.test(b.ad)) e.add("hamur");
-  if (b.k === "bakliyat" && !/soya (sütü|peyniri)/i.test(b.ad)) e.add("bakliyat");
-  if (b.k === "meyve") e.add("meyve");
+  if (b.k === "sut" && !/yumurta/.test(n)) e.add("sut");
+  if (b.k === "sut" && YOGURT.test(n)) e.add("yogurt");
+  // Nişasta: bütün tahıllar (ekmek, pirinç, makarna, bulgur, kinoa…) ve patates
+  if (b.k === "tahil" || (b.k === "sebze" && /patates/.test(n))) e.add("hamur");
+  if (b.k === "bakliyat" && !/soya (sutu|peyniri)/.test(n)) e.add("bakliyat");
+  if (b.k === "meyve" && !MEYVE_DEGIL.test(n)) e.add("meyve");
   return e;
 }
 
@@ -230,13 +242,13 @@ function ogunDenetle(idxler) {
   const bulgu = [];
 
   if (proteinEt.length && var_("hamur").length)
-    bulgu.push(["kotu", "🍞", `<b>Et/balık + ekmek-hamur</b> (${kac(proteinEt.join(", "))} + ${kac(var_("hamur").join(", "))}). <b>Her iki kitap:</b> hayvansal protein ile ekmek/patates gibi nişasta birlikte yenmemeli; yanına yeşil sebze koyun (D'Adamo s. 255; Bulut s. 114, 207).`]);
+    bulgu.push(["kotu", "🍞", `<b>Et/balık + nişasta (ekmek, tahıl, patates)</b> (${kac(proteinEt.join(", "))} + ${kac(var_("hamur").join(", "))}). <b>Her iki kitap:</b> hayvansal protein ile ekmek/patates gibi nişasta birlikte yenmemeli; yanına yeşil sebze koyun (D'Adamo s. 255; Bulut s. 114, 207).`]);
   if (proteinEt.length && var_("sut").length)
     bulgu.push(["kotu", "🥛", `<b>Et/balık + süt ürünü</b> (${kac(proteinEt.join(", "))} + ${kac(var_("sut").join(", "))}). <b>Bulut'a göre:</b> süt ürünleri et ve balıkla birlikte yenmemeli; yoğurt ile et arasına en az 8 saat konmalı (s. 209, 243). D'Adamo bu kuralı vermez.`]);
   if (var_("bakliyat").length && var_("yogurt").length)
     bulgu.push(["kotu", "🫘", `<b>Bakliyat + yoğurt/ayran</b> (${kac(var_("bakliyat").join(", "))} + ${kac(var_("yogurt").join(", "))}). <b>Bulut'a göre:</b> nohut, kuru ve yeşil fasulye ile birlikte yoğurt ve ayran tüketilmemeli (s. 274). D'Adamo bu kuralı vermez.`]);
-  if (var_("kirmizi").length && (var_("beyaz").length || var_("balik").length))
-    bulgu.push(["kotu", "🥩", `<b>Farklı et türleri karışmış.</b> <b>Bulut'a göre</b> kırmızı ve beyaz eti hazmettiren enzimler farklıdır; etler karıştırılmamalı (s. 113, 244).`]);
+  if (["kirmizi", "beyaz", "balik"].filter(t => var_(t).length).length >= 2)   // herhangi iki farklı protein türü
+    bulgu.push(["kotu", "🥩", `<b>Farklı et türleri karışmış (kırmızı et / beyaz et / balık).</b> <b>Bulut'a göre</b> kırmızı ve beyaz eti hazmettiren enzimler farklıdır; etler karıştırılmamalı (s. 113, 244).`]);
   const meyveler = var_("meyve");
   if (meyveler.length && B.some(x => !x.e.has("meyve")))
     bulgu.push(["not", "🍎", `<b>Meyve yemekle aynı öğünde.</b> <b>Bulut'a göre</b> meyveyi yemekten 40–50 dk önce veya en az 2 saat sonra, aç karnına yiyin (s. 233, 257).`]);
@@ -390,9 +402,9 @@ function cizHakkinda() {
       <p><b>2. kaynak:</b> Peter J. D'Adamo, <b>“Eat Right for Your Type”</b> (İngiltere baskısı). ${dadamoEsli} besin için karşılaştırma değeri; Bulut'ta olmayan ${dadamoYeni} besin Türkçe adlarıyla eklendi. Bulut'un tablosu D'Adamo'nun listelerinden uyarlanmıştır; iki kitap bazı besinlerde farklıdır.</p>
       <h3>Öncelikli kaynak</h3>
       <p class="soluk">Varsayılan referans D'Adamo'dur: Bulut'un renkli tablosu D'Adamo'dan uyarlanmıştır ve kendi metniyle çeliştiği hücrelerde metin D'Adamo ile aynıdır. Seçili kitapta bilgi yoksa diğerininki etiketle gösterilir.</p>
-      <div class="segment kaynak-sec">
-        <button data-kaynak="bulut" aria-checked="${durum.kaynak === "bulut"}">Can Boğazdan Çıkar</button>
-        <button data-kaynak="dadamo" aria-checked="${durum.kaynak === "dadamo"}">D'Adamo</button>
+      <div class="segment kaynak-sec" role="radiogroup" aria-label="Öncelikli kaynak">
+        <button role="radio" data-kaynak="bulut" aria-checked="${durum.kaynak === "bulut"}">Can Boğazdan Çıkar</button>
+        <button role="radio" data-kaynak="dadamo" aria-checked="${durum.kaynak === "dadamo"}">D'Adamo</button>
       </div>
       <div class="uclu">
         <div class="s"><b>Şifa</b>Kitapta “en faydalı besinler (şifa olanlar)” — tablodaki yeşil.</div>
@@ -408,7 +420,7 @@ function cizHakkinda() {
     </div>
     <div class="kart">
       <h3 style="margin-top:0">🚫 Bilerek dahil edilmeyenler</h3>
-      <p>D'Adamo'nun kitabının ilaç, aşı, antibiyotik, ameliyat ve hastalık tedavisi bölümleri (s. 185–241) okunmuş fakat uygulamaya <b>alınmamıştır</b>: bu öneriler (ör. gebelerde grip aşısından kaçınma, yüksek doz A vitamini) güncel tıbbi kılavuzlarla çelişir ve zarar verebilir. Bu konularda yalnızca hekiminizin önerilerine uyun. Domuz ürünleri ve alkollü içkiler de besin listesine eklenmemiştir.</p>
+      <p>D'Adamo'nun kitabının ilaç, aşı, antibiyotik, ameliyat ve hastalık tedavisi bölümleri (s. 185–241) okunmuş fakat uygulamaya <b>alınmamıştır</b>: bu öneriler (ör. gebelerde grip aşısından kaçınma, yüksek doz A vitamini) güncel tıbbi kılavuzlarla çelişir ve zarar verebilir. Bu konularda yalnızca hekiminizin önerilerine uyun. D'Adamo'daki domuz ürünleri, bira ve şarap besin listesine eklenmemiştir (Bulut'un tablosundaki “Alkollü içkiler” maddesi, dört grup için de zararlı olarak korunmuştur).</p>
     </div>
     <div class="kart">
       <h3 style="margin-top:0">⚕️ Önemli uyarı</h3>
@@ -444,10 +456,19 @@ function detayAc(i) {
     <p class="soluk">“Bilgi yok”: o kitap bu besin için o kan grubuna bir şey söylemiyor.</p>
     <button class="birincil" data-ogune="${i}">🍽️ Öğüne ekle</button>
     <button class="kapat" id="detay-kapat">Kapat</button>`;
+  detayOncekiOdak = document.activeElement;            // kapanınca odağı geri vermek için
   $("#detay").hidden = false;
+  document.body.style.overflow = "hidden";              // arka plan kaymasın
+  const baslik = $("#detay-ad"); baslik.setAttribute("tabindex", "-1"); baslik.focus();
   $("#perde").hidden = false;
 }
-function detayKapat() { $("#detay").hidden = true; $("#perde").hidden = true; }
+let detayOncekiOdak = null;
+function detayKapat() {
+  if ($("#detay").hidden) return;
+  $("#detay").hidden = true; $("#perde").hidden = true;
+  document.body.style.overflow = "";
+  if (detayOncekiOdak && document.contains(detayOncekiOdak)) detayOncekiOdak.focus();
+}
 
 /** Detay sayfasında bir kaynağın 4 grup değerini gösteren satır (değer yoksa "listede yok" yazar) */
 function kaynakSatiri(kitap, yazar, degerler, aciklama) {
@@ -496,7 +517,7 @@ document.addEventListener("click", (e) => {
 
   if (t.dataset.kaynak) {                              // öncelikli kitap seçimi (Hakkında)
     durum.kaynak = t.dataset.kaynak;
-    localStorage.setItem("kaynak", durum.kaynak);
+    depoYaz("kaynak", durum.kaynak);
     return cizHakkinda();
   }
   if (t.dataset.grup) return grupSec(t.dataset.grup);
@@ -532,7 +553,7 @@ $("#ogun-arama").addEventListener("input", cizOgunOneri);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") detayKapat(); });
 
 // ---------- Başlat ----------
-document.querySelectorAll(".segment button").forEach(b =>
+document.querySelectorAll(".ust .segment button").forEach(b =>
   b.setAttribute("aria-checked", String(b.dataset.grup === durum.grup)));
 ciz();
 

@@ -8,6 +8,7 @@ OCR metni harflere bölündüğü için (S ığ ır) karşılaştırma boşluksu
 Kullanım: python -I metin_kontrol.py <pdf>
 """
 import sys, re, json, os
+from pathlib import Path
 import pymupdf
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +29,7 @@ def kitap_metni(g):
 
 def js_gruplari():
     """kitap.js'ten GRUPLAR nesnesini kaba bir dönüşümle oku (Node gerektirmeden)."""
-    js = open(os.path.join(BURASI, "..", "js", "kitap.js"), encoding="utf-8").read()
+    js = Path(BURASI, "..", "js", "kitap.js").read_text(encoding="utf-8")
     govde = js[js.index("const GRUPLAR = ") + len("const GRUPLAR = "): js.index("};\n\n// Kitabın tüm") + 1]
     # listeler: { baslik: "...", s: "...", y: "...", z: "..." }
     sonuc = {}

@@ -44,6 +44,8 @@ const DADAMO = {
       ["Ekmek, gevrek ekmek", "1 dilim", "günde 0–2 (0–4 / 0–4)"],
       ["Tahıl", "200 g (kuru)", "haftada 0–3"],
       ["Makarna", "140–175 g (kuru)", "haftada 0–3"],
+      ["Çiğ sebze", "140–175 g (hazırlanmış)", "günde 3–5"],
+      ["Pişmiş / buharda sebze", "140–175 g (hazırlanmış)", "günde 3–5"],
       ["Meyve", "1 adet ya da 90–140 g", "günde 3–4"],
       ["Meyve / sebze suyu", "225 ml", "günde 2–3"],
       ["Su", "225 ml", "günde 4–7"],

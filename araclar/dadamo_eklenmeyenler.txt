@@ -28,6 +28,7 @@ icecek|white wine  -y--
 icecek|wine--red, rose, white  y---
 icecek|wine--red, white  --yy
 meyvesuyu|apple cider  zyyy
+meyvesuyu|other vegetable juices (corresponding with highlighted vegetables)  --y-
 meyvesuyu|tomato water (with lemon)  y---
 meyve|boysenberries  yyyy
 sebze|broad beans  yzsz
@@ -36,8 +37,7 @@ sebze|dill  y-y-
 sebze|jicama beans  -yyy
 sebze|mushrooms--maitake  ---s
 sebze|yicama beans  y---
-sos|jelly (from acceptable fruits  y-yy
-sos|jelly (from acceptable fruits)  -y--
+sos|jelly (from acceptable fruits)  yyyy
 sos|worcestershire sauce  yzyz
 sut|fromage frais  zzyy
 sut|good dairy alternatives  ys-y

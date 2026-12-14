@@ -7,6 +7,7 @@ Kitap satırı ile uygulama satırı yan yana durduğu için renk/isim kayması 
 Kullanım: python -I kontrol_resmi.py <pdf> <cikti_klasoru>
 """
 import sys, os, json
+from pathlib import Path
 import pymupdf
 from PIL import Image, ImageDraw, ImageFont
 
@@ -14,7 +15,7 @@ BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURASI)
 from veri_olustur import ADLAR  # indeks -> uygulamadaki isim
 
-HAM = json.load(open(os.path.join(BURASI, "tablo_ham.json"), encoding="utf-8"))
+HAM = json.loads(Path(BURASI, "tablo_ham.json").read_text(encoding="utf-8"))
 RENK = {"G": (46, 160, 80), "Y": (240, 200, 40), "R": (220, 60, 60)}
 DPI = 170
 S = DPI / 72

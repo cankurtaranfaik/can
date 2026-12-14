@@ -1515,7 +1515,7 @@
   "AB": "z",
   "B": "y"
  },
- "meyvesuyu|other vegetable juices (corresponding with highlighted vegetables.) prune juice": {
+ "meyvesuyu|other vegetable juices (corresponding with highlighted vegetables)": {
   "B": "y"
  },
  "meyvesuyu|papaya juice": {
@@ -1531,7 +1531,8 @@
  },
  "meyvesuyu|prune juice": {
   "0": "s",
-  "A": "s"
+  "A": "s",
+  "B": "y"
  },
  "meyvesuyu|tomato juice": {
   "A": "z",
@@ -2313,21 +2314,17 @@
  "sebze|yicama beans": {
   "0": "y"
  },
- "sos|jam (from acceptable fruits": {
-  "0": "y",
-  "AB": "y",
-  "B": "y"
- },
  "sos|jam (from acceptable fruits)": {
-  "A": "y"
- },
- "sos|jelly (from acceptable fruits": {
   "0": "y",
+  "A": "y",
   "AB": "y",
   "B": "y"
  },
  "sos|jelly (from acceptable fruits)": {
-  "A": "y"
+  "0": "y",
+  "A": "y",
+  "AB": "y",
+  "B": "y"
  },
  "sos|ketchup": {
   "0": "z",
@@ -2957,7 +2954,7 @@
   "0": "z",
   "B": "y"
  },
- "tahil|sprouted-wheat essen e bread": {
+ "tahil|sprouted-wheat essence bread": {
   "B": "s"
  },
  "tahil|sprouted-wheat essene bread": {

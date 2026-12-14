@@ -14,6 +14,7 @@ Paragraflar (uzun satırlar), porsiyon bilgileri ve sayfa üst yazıları atlan�
 Kullanım: python -I dadamo_kitap_ayristir.py <pdf> <cikti.json>
 """
 import sys, re, json
+from pathlib import Path
 import pymupdf
 
 # Kitabın kan grubu bölümleri (PDF sayfa aralıkları, 1 tabanlı)
@@ -46,7 +47,10 @@ def main():
         grup, liste, bekleyen = None, None, ""
         for i in range(a - 1, b):
             # Editör notlarını ("[See lists under ...]", "[*]") satırlara bölmeden önce sil
-            sayfa = re.sub(r"\[[^\]]{0,400}\]", " ", doc[i].get_text(), flags=re.S)
+            sayfa = doc[i].get_text()
+            sayfa = re.sub(r"\[([a-z])\]", r"\1", sayfa)                    # "essen[c]e" -> "essence" (harf düzeltmesi)
+            sayfa = re.sub(r"\[\*+\]", " ", sayfa)                            # dipnot işareti
+            sayfa = re.sub(r"\[[^\]]{2,400}\]", " ", sayfa, flags=re.S)      # uzun editör notları
             for satir in sayfa.splitlines():
                 s = satir.strip()
                 if not s:
@@ -73,16 +77,16 @@ def main():
                     continue
                 else:
                     bekleyen = s
-                if not bekleyen.endswith("."):               # ad bir sonraki satıra taşıyor
+                if not bekleyen.endswith((".", ".)")):        # ad bir sonraki satıra taşıyor
                     if len(bekleyen) > 220:                  # güvenlik: hiç bitmeyen birleştirme
                         bekleyen = ""
                     continue
-                ad = re.sub(r"\s+", " ", bekleyen.rstrip(".")).lower()
-                ad = re.sub(r"\s*\(?\s*on (page|pp?\.)\s*[\d\-]+\)?", "", ad).strip()   # sayfa atfı
+                ad = re.sub(r"\s+", " ", re.sub(r"\.\)$", ")", bekleyen).rstrip(".")).lower()
+                ad = re.sub(r"\s+on (page|pp?\.)\s*[\d\-]+\.?", "", ad).strip()   # sayfa atfı (parantez korunur)
                 bekleyen = ""
                 veri.setdefault(f"{grup}|{ad}", {})[tip] = liste
                 sayac[tip] = sayac.get(tip, 0) + 1
-    json.dump(veri, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    Path(sys.argv[2]).write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     print(len(veri), "farklı kayıt; grup başına madde:", sayac)
 
 
