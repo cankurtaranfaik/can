@@ -48,7 +48,7 @@ Tablo D'Adamo'dan çevrildiği için gündelik Türkçe adlar eksikti. Kitabın 
 Kullanıcı kararıyla **D'Adamo referans** kabul edildi: Bulut'un renkli tablosu D'Adamo'nun listelerinden uyarlanmıştır ve tablonun Bulut'un kendi metniyle çeliştiği her hücrede metin D'Adamo ile aynı sınıfı verir.
 
 ## 6. Kitabın ayrıştırılması (`araclar/dadamo_kitap_ayristir.py` → `dadamo_siniflar.json`)
-- Kan grubu bölümlerindeki “Highly Beneficial / Neutral / Avoid” listeleri bir durum makinesiyle okundu: **600 kayıt**.
+- Kan grubu bölümlerindeki “Highly Beneficial / Neutral / Avoid” listeleri bir durum makinesiyle okundu: **598 kayıt, 1888 sınıflandırma** (kitapta 1889 madde var; portakal suyu AB grubunda hem nötr hem zararlı listesinde geçtiği için aynı kayda düşüyor; bkz. `araclar/dadamo_ic_celiskiler.txt`).
 - Bulunan ve düzeltilen ayrıştırma hataları: iki satıra yayılan uzun besin adları listenin geri kalanını kesiyordu (37 kayıt + 30 kaydın eksik grupları kurtarıldı); editör notları ("[See lists…]") maddeleri birleştiriyordu.
 - **Çapraz kontrol:** bağımsız bir kaynakla (ndhealthfacts.org) 374 ortak kayıttan 326'sı aynı; 48 farktan örneklenenler kitabın metninde tek tek doğrulandı — hepsinde kitap ayrıştırılan değeri veriyor (farklar baskı/kaynak farkı, ayrıştırma hatası değil).
 
@@ -67,7 +67,7 @@ Kullanıcı kararıyla **D'Adamo referans** kabul edildi: Bulut'un renkli tablos
 Her kan grubu için profil, güçlü/zayıf yanlar, sağlık riskleri, kilo aldıran/verdiren besinler, porsiyon ve haftalık sıklık tablosu (Avrupa kökenli değerler esas, Afrika/Asya parantez içinde), takviyeler (hekim uyarısıyla) ve egzersiz programı; tüm gruplar için soru-cevap bölümünden 12 genel öneri. Yumurta O/B/AB listelerinde sınıflandırılmadığı için porsiyon tablosundaki sıklık not olarak verildi.
 
 ## 10. Eksiksiz doğrulama (D'Adamo verisi)
-- Kitaptan ayrıştırılan **1887 sınıflandırmanın tamamı** (600 besin × kan grupları) ayrıştırıcıdan bağımsız ikinci bir yöntemle (her besin satırından geriye doğru en yakın liste başlığı) kontrol edildi: **1887/1887 uyuştu, hata yok.**
+- Kitaptan ayrıştırılan **1888 sınıflandırmanın tamamı** (598 besin × kan grupları) ayrıştırıcıdan bağımsız ikinci bir yöntemle (her besin satırından geriye doğru en yakın liste başlığı) kontrol edildi: **1888/1888 uyuştu, hata yok.** (İlk sürümde 600 kayıt / 1887 idi; bozuk anahtarlar düzeltilince 598 / 1888 oldu, değerler değişmedi.)
 
 ## 11. Bulut ↔ D'Adamo farklarının tam listesi (119 hücre)
 Her farklı hücre için Bulut'un kendi metnindeki (6. bölüm) listelere bakıldı (kelime sınırlı eşleşme):
@@ -215,3 +215,6 @@ Service Worker kurulurken dosyalar tarayıcının HTTP önbelleğinden alınıyo
 ## 15. Sınırlar (açıkça)
 - Gerçek iPhone'da test kullanıcı tarafından yapılmalıdır; geliştirme sırasında yalnızca 390 px genişlikte (iPhone CSS genişliği) tarayıcı çerçevesinde test edildi.
 - Yapılan doğrulamalar (iki bağımsız ayrıştırma yöntemi, hücre hücre fark sınıflandırması, sayfa atıflarının tek tek kontrolü) bilinen tüm hataları yakalamıştır; ancak hiçbir doğrulama sıfır hatayı kanıtlayamaz. Hata bulunursa `araclar/` altındaki betiklerle veri yeniden üretilebilir.
+
+## 16. Aynı besinin farklı D'Adamo kayıtları
+Bir besin birden fazla D'Adamo kaydına bağlıysa (ör. elma + elma suyu, karaturp sebze + baharat) uygulama her grup için ilk kaydın değerini gösterir. Bu kayıtların aynı grupta farklı sınıf verdiği 12 besin bulundu (Elma, Papaya, Portakal, Karaturp, Kereviz, Pirinç, Maydanoz, Yeşil çay, Sirke, İrmik, Tapyoka, Durum buğdayı); her birine sayfa atıflı D'Adamo notu eklendi. `veri_olustur.py` artık notsuz bir çelişki bulursa durur, böylece bu bilgi bir daha sessizce kaybolamaz.

@@ -86,15 +86,21 @@ const esPy = fs.readFileSync(path.join(__dirname, "dadamo_eslesme.py"), "utf8");
 const esleme = {};
 for (const m of esPy.matchAll(/^\s+"([^"]+)": \[((?:\s*"[^"]*",?\s*)+)\],/gm))
   esleme[m[1]] = [...m[2].matchAll(/"([^"]+)"/g)].map(x => x[1]);
-let karsilastirilan = 0;
+// YENI listesi: ("kategori", "Türkçe ad", ["anahtar", ...], [eş anlamlılar])
+for (const m of esPy.matchAll(/^\s+\("\w+", "([^"]+)", \[([^\]]*)\],\s*\[[^\]]*\]\),/gm))
+  esleme[m[1]] = [...m[2].matchAll(/"([^"]+)"/g)].map(x => x[1]);
+let karsilastirilan = 0, yeniKarsilastirilan = 0;
 for (const b of BESINLER) {
-  if (!esleme[b.ad] || b.dk) continue;
+  if (!esleme[b.ad]) { kontrol(!b.dk, `yalnız-D'Adamo besinin eşleştirmesi bulunamadı: ${b.ad}`); continue; }
+  for (const a of esleme[b.ad]) kontrol(a in siniflar, `eşleştirmedeki anahtar sınıf dosyasında yok: ${b.ad} -> ${a}`);
+  if (b.dk) yeniKarsilastirilan++;
   const beklenen = G.map(g => { for (const a of esleme[b.ad]) if (siniflar[a] && siniflar[a][g]) return siniflar[a][g]; return null; });
   kontrol(JSON.stringify(beklenen) === JSON.stringify(b.d), `D'Adamo değeri kaynakla uyuşmuyor: ${b.ad}`);
   karsilastirilan++;
 }
 kontrol(karsilastirilan > 300, `D'Adamo karşılaştırması çok az besini kapsadı (${karsilastirilan})`);
-console.log(`   D'Adamo değeri kaynaktan yeniden hesaplanıp karşılaştırılan besin: ${karsilastirilan}`);
+kontrol(yeniKarsilastirilan === BESINLER.filter(b => b.dk).length, `yalnız-D'Adamo besinlerin hepsi doğrulanmadı (${yeniKarsilastirilan})`);
+console.log(`   D'Adamo değeri kaynaktan yeniden hesaplanıp karşılaştırılan besin: ${karsilastirilan} (${yeniKarsilastirilan} tanesi yalnız D'Adamo kaynaklı)`);
 
 console.log(`\nSONUÇ: ${test} kontrol, ${hata} hata`);
 process.exit(hata ? 1 : 0);

@@ -34,6 +34,9 @@ iPhone'da denemek için dosyaları HTTPS veren bir statik barındırıcıya (ör
 | `araclar/dadamo_kitap_ayristir.py` | D'Adamo kitabının besin listelerini ayrıştırır → `dadamo_siniflar.json` |
 | `araclar/dadamo_eslesme.py` | Bizim besinler ↔ D'Adamo eşleştirmesi + Türkçe eklenen yeni besinler |
 | `araclar/dadamo_ayristir.py`, `dadamo_karsilastir.py` | Bağımsız web listesiyle çapraz kontrol |
+| `araclar/veri_testi.js` | Uygulama kodundan bağımsız veri bütünlüğü testi: `node araclar/veri_testi.js` |
+| `araclar/rehber_olustur.js` | Uygulama verilerinden Türkçe özet rehber (HTML → PDF) üretir; kitap çevirisi değildir |
+| `araclar/dadamo_ic_celiskiler.txt` | D'Adamo kitabının aynı grupta iki listede saydığı besinler |
 | `araclar/kontrol_resmi.py` | Doğrulama: tablo sayfası ile uygulama verisini yan yana çizer |
 | `araclar/metin_kontrol.py` | Doğrulama: `kitap.js` listelerini kitap metniyle iki yönlü karşılaştırır |
 | `DOGRULAMA.md` | Kitapla yapılan veri kontrolünün sonuçları ve kitabın iç tutarsızlıkları |

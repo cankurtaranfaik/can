@@ -1,0 +1,2 @@
+# D'Adamo kitabında aynı kan grubu için iki farklı listede geçen besinler
+meyvesuyu|orange juice  [AB]  önce=y  sonra=z  (PDF s.171)

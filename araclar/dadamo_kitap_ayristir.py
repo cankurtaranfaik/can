@@ -42,7 +42,7 @@ def grup_kodu(baslik):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     doc = pymupdf.open(sys.argv[1])
-    veri, sayac = {}, {}
+    veri, sayac, celiski = {}, {}, []
     for tip, (a, b) in BOLUM.items():
         grup, liste, bekleyen = None, None, ""
         for i in range(a - 1, b):
@@ -84,10 +84,18 @@ def main():
                 ad = re.sub(r"\s+", " ", re.sub(r"\.\)$", ")", bekleyen).rstrip(".")).lower()
                 ad = re.sub(r"\s+on (page|pp?\.)\s*[\d\-]+\.?", "", ad).strip()   # sayfa atfı (parantez korunur)
                 bekleyen = ""
-                veri.setdefault(f"{grup}|{ad}", {})[tip] = liste
+                kayit = veri.setdefault(f"{grup}|{ad}", {})
+                if tip in kayit and kayit[tip] != liste:   # kitap aynı besini iki listede saymış
+                    celiski.append(f"{grup}|{ad}  [{tip}]  önce={kayit[tip]}  sonra={liste}  (PDF s.{i + 1})")
+                kayit[tip] = liste                          # sonraki kayıt geçerli; çelişki raporlanır
                 sayac[tip] = sayac.get(tip, 0) + 1
     Path(sys.argv[2]).write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     print(len(veri), "farklı kayıt; grup başına madde:", sayac)
+    # Kitabın kendi iç çelişkileri: aynı kan grubunda aynı besin iki farklı listede
+    rapor = Path(sys.argv[2]).with_name("dadamo_ic_celiskiler.txt")
+    rapor.write_text("# D'Adamo kitabında aynı kan grubu için iki farklı listede geçen besinler\n"
+                     + "".join(c + "\n" for c in celiski), encoding="utf-8")
+    print(f"kitabın iç çelişkisi: {len(celiski)} (-> {rapor.name})")
 
 
 if __name__ == "__main__":

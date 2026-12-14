@@ -10,7 +10,7 @@ Kan grubu sırası her yerde: 0, A, B, AB
 
 Kullanım:  python -I veri_olustur.py
 """
-import json, os, re
+import json, os, re, sys
 from pathlib import Path
 
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -432,6 +432,8 @@ def en_guzel(ad, anahtar):
     return re.sub(r"\((\w)", lambda m: "(" + m.group(1).upper(), metin)   # ve parantez içinin ilk harfi
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")   # -I kipinde PYTHONIOENCODING yok sayılır (Windows cp1254)
+    sys.stderr.reconfigure(encoding="utf-8")   # hata mesajları da okunur olsun
     kat_ad = {k: (ad, emo) for (_, _, k, ad, emo) in KATEGORILER}
     kat_ad.update(KATEGORI_EK)
 
@@ -495,7 +497,6 @@ def main():
 
     # ---------- D'Adamo ("Eat Right for Your Type") karşılaştırması ----------
     # d = [0, A, B, AB]: her grup için anahtarlar sırayla taranır, o grubu içeren ilk anahtar kazanır.
-    import sys
     sys.path.insert(0, BURASI)   # -I kipinde betiğin klasörü yolda değildir
     from dadamo_eslesme import ESLE, YENI, NOT_D
     siniflar = json.loads(Path(BURASI, "dadamo_siniflar.json").read_text(encoding="utf-8"))
@@ -507,7 +508,7 @@ def main():
         return [next((siniflar[a][g] for a in anahtarlar if g in siniflar[a]), None)
                 for g in ("0", "A", "B", "AB")]
 
-    for anahtar in list(ESLE) + list(NOT_D):
+    for anahtar in ESLE:
         if anahtar not in adlar:
             raise SystemExit(f"D'Adamo eşleştirmesindeki besin bizde yok: {anahtar}")
     for anahtar in TABLO_CELISKI:
@@ -518,8 +519,6 @@ def main():
             o["bc"] = TABLO_CELISKI[o["ad"]]
         if o["ad"] in ESLE:
             o["d"] = dval(ESLE[o["ad"]], o["ad"])
-        if o["ad"] in NOT_D:
-            o["nd"] = NOT_D[o["ad"]]
     kullanilan = {a for v in ESLE.values() for a in v}
     for (k, ad, anahtarlar, es) in YENI:
         if ad in adlar:
@@ -531,6 +530,23 @@ def main():
             o["es"] = es
         cikti.append(o)
         kullanilan.update(anahtarlar)
+    # D'Adamo notları (yeni eklenen besinler dahil); her not gerçek bir besine bağlı olmalı
+    for anahtar in NOT_D:
+        if anahtar not in adlar:
+            raise SystemExit(f"NOT_D içindeki besin bizde yok: {anahtar}")
+    for o in cikti:
+        if o["ad"] in NOT_D:
+            o["nd"] = NOT_D[o["ad"]]
+
+    # Güvenlik: bir besinin birden fazla D'Adamo kaydı aynı kan grubunda FARKLI sınıf veriyorsa
+    # uygulama yalnız ilkini gösterir. Bu bilgi sessizce kaybolmasın: notu (NOT_D) yoksa dur.
+    eslesmeler = dict(ESLE); eslesmeler.update({ad: a for (_, ad, a, _) in YENI})
+    for ad, anahtarlar in eslesmeler.items():
+        for g in ("0", "A", "B", "AB"):
+            siniflar_g = {siniflar[a][g] for a in anahtarlar if g in siniflar[a]}
+            if len(siniflar_g) > 1 and ad not in NOT_D:
+                raise SystemExit(f"D'Adamo kayıtları çelişiyor ama not yok: {ad} [{g}] {sorted(siniflar_g)}")
+
     # Hiçbir besine bağlanmamış D'Adamo kayıtları (bilinçli olarak eklenmeyenler) raporlansın
     disarida = sorted(set(siniflar) - kullanilan)
     with open(os.path.join(BURASI, "dadamo_eklenmeyenler.txt"), "w", encoding="utf-8") as f:

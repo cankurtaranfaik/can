@@ -511,4 +511,17 @@ NOT_D = {
     "Hardal (sirkeli, unlu)": "D'Adamo hardalı tek kalem (hazır hardal) olarak sınıflandırır; sirke/un ayrımı yapmaz.",
     "Mısır": "D'Adamo'da tatlı mısır (sebze) ve mısır unu (tahıl) ayrı sınıflandırılır; burada önce tatlı mısır değeri alınır.",
     "Çimlendirilmiş çavdar ekmeği (Esene)": "D'Adamo'nun bu baskısında Esene ekmeği çimlendirilmiş BUĞDAYDAN yapılan ekmek olarak geçer.",
+    # --- Aynı besinin farklı D'Adamo kayıtları farklı sınıf veriyor (uygulama ilk kaydı gösterir) ---
+    "Elma / suyu": "0 grubu için D'Adamo elmayı yenilebilir (s. 61), elma suyunu ise zararlı (s. 62) sayar. Burada elmanın değeri gösteriliyor; 0 grubu elma suyundan kaçınmalı.",
+    "Papaya / suyu": "AB grubu için D'Adamo papayayı yenilebilir (s. 169), papaya suyunu şifa (s. 170) sayar. Burada meyvenin değeri gösteriliyor.",
+    "Portakal / suyu": "AB grubu için D'Adamo'nun kendi kitabı çelişkili: portakal suyu hem nötr (s. 170) hem zararlı (s. 171) listesinde geçiyor; portakalın kendisi yenilebilir (s. 169). Burada meyvenin değeri gösteriliyor.",
+    "Karaturp (bayır turpu)": "D'Adamo karaturpu sebze ve baharat olarak ayrı sınıflandırır: sebze olarak 0 ve A için şifa, B ve AB için yenilebilir (s. 58, 96, 135, 167); baharat olarak 0 ve A için yenilebilir, B ve AB için şifa (s. 64, 102, 139, 171). Burada sebze değeri gösteriliyor.",
+    "Kereviz / suyu": "A grubu için D'Adamo kerevizi yenilebilir (s. 97), kereviz suyunu şifa (s. 100) sayar. Burada sebzenin değeri gösteriliyor.",
+    "Pirinç (beyaz / esmer / basmati) ve ekmeği": "B grubu için D'Adamo pirinci yenilebilir (s. 133), esmer pirinç ekmeğini şifa (s. 132) sayar. Burada pirincin değeri gösteriliyor.",
+    "Maydanoz": "A grubu için D'Adamo maydanozu sebze olarak şifa (s. 97), baharat olarak yenilebilir (s. 102) sayar. Burada baharat değeri gösteriliyor.",
+    "Yeşil çay": "B grubu için D'Adamo yeşil çayı içecekler listesinde şifa (s. 142), bitki çayları listesinde yenilebilir (s. 141) sayar. Burada içecek değeri gösteriliyor.",
+    "Sirke (beyaz / kırmızı / balzamik)": "AB grubu için D'Adamo beyaz sirkeyi zararlı, balzamik, elma ve kırmızı şarap sirkesini yenilebilir sayar (s. 172). Burada beyaz sirkenin değeri gösteriliyor; AB için balzamik ve elma sirkesi uygundur.",
+    "İrmik (lapa / helvalık)": "B grubu için D'Adamo irmiği (farina) yenilebilir, buğday kreması lapasını (cream of wheat) zararlı sayar (s. 131). Burada irmiğin değeri gösteriliyor.",
+    "Tapyoka": "0 grubu için D'Adamo tapyokayı tahıl olarak yenilebilir (s. 57), sebze olarak şifa (s. 59) sayar. Burada tahıl değeri gösteriliyor.",
+    "Durum buğdayı ekmeği / unu": "A grubu için D'Adamo durum buğdayı ekmeğini zararlı (s. 94), durum buğdayı ununu yenilebilir (s. 95) sayar. Burada ekmeğin değeri gösteriliyor.",
 }
