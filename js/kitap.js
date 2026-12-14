@@ -5,6 +5,7 @@
 const GRUPLAR = {
   "0": {
     ad: "0 (Sıfır) Grubu",
+    ekNotlar: ["Kan grubu 0 olanlar buğday ununu neredeyse hazmedemez; buğdayın yapışkan proteini mide zarına yapışıp mide asidini yükseltir. Gastrit, alerji, astım ve deri hastalıkları 0'larda daha sık görülür (s. 196).", "Süt ürünlerinin en çok zarar verdiği grup 0'dır; illa peynir yenecekse haftada en fazla 2–3 kez, 50–60 g (s. 227).", "Et, ekmeksiz ve karıştırılmadan yendiğinde 0 ve B için şifadır; inek, iki yaşından büyük keçi ve deve gibi sert etleri kolayca ancak 0 ve B grupları hazmeder (s. 192, 207).", "Sıvı yağlar, özellikle 0 ve B gruplarında kalp krizlerinin en büyük sebeplerindendir (s. 229)."],
     kisa: "Etobur — dizel motor",
     renk: "#c0392b",
     tanitim:
@@ -85,6 +86,7 @@ const GRUPLAR = {
 
   "A": {
     ad: "A Grubu",
+    ekNotlar: ["Et yenecekse tavuk, hindi, keklik gibi kuş etleri; kırmızı et yenecekse kuzu ve oğlak eti tercih edilmeli. Anne-babasından biri 0 ya da B olan A'lar kuzu ve oğlak eti yiyebilir (s. 204, 206).", "Tereyağı A ve AB için ağırdır, zor hazmedilir; gençlik yıllarındaki akne ve sivilceler çoğunlukla tereyağından kaynaklanır. Hayvansal yağ yenecekse sade yağ tercih edilmeli (s. 228).", "Mayasız yufka ekmek ya da doğal mayalı ekmeğin sıcak yenmesi A grubu için çok sakıncalı değildir (s. 190).", "Hamsi, kalkana, çupra gibi bazı balıklar A'larda kırmızı et gibi hazımsızlığa yol açabilir (s. 219)."],
     kisa: "Vejetaryen — kurşunsuz benzin",
     renk: "#2e86c1",
     tanitim:
@@ -169,6 +171,7 @@ const GRUPLAR = {
 
   "B": {
     ad: "B Grubu",
+    ekNotlar: ["Mide asidi en güçlü grup B'dir; asidin vereceği zararı azaltmak için haftada bir-iki kez dana eti yenmeli (s. 206).", "B'lerdeki kolesterolün asıl sebebi tavuk etidir; uzun süre tavuk yiyen B'nin sindirim sistemi zayıflar (s. 191–192, 214).", "Süt ürünleri yağsız olmak şartıyla B'lere zarar vermez; yağlı süt zamanla beyin damarlarında daralmaya yol açabilir (s. 227).", "Tavşan eti iyi bir idrar söktürücüdür; B ve AB için oldukça yararlıdır (s. 207).", "Sıvı yağlar, özellikle 0 ve B gruplarında kalp krizlerinin en büyük sebeplerindendir (s. 229)."],
     kisa: "Güçlü sindirim — motorin",
     renk: "#27ae60",
     tanitim:
@@ -238,6 +241,7 @@ const GRUPLAR = {
 
   "AB": {
     ad: "AB Grubu",
+    ekNotlar: ["AB'ler kuzu ve keçi eti yiyebilir ama dana etini hazmetmekte zorlanır (s. 204).", "Tavuk eti AB ve özellikle B grupları tarafından hazmedilemez (s. 214).", "Tereyağı A ve AB için ağırdır; hayvansal yağ yenecekse sade yağ tercih edilmeli (s. 228).", "Tavşan eti B ve AB için oldukça yararlıdır (s. 207).", "AB grubu için yağ sıkıntıdır; belli bir yaştan sonra yağdan uzak durulmalı (s. 193)."],
     kisa: "Melez — süper benzin",
     renk: "#8e44ad",
     tanitim:

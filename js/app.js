@@ -317,6 +317,8 @@ function cizGrup() {
           ${l.not ? `<p class="soluk">📖 ${kac(l.not)}</p>` : ""}
         </div>
       </details>`).join("")}
+    <div class="bolum-baslik">Kitabın diğer bölümlerinden ${durum.grup} grubu notları</div>
+    <div class="kart"><ul class="madde">${G.ekNotlar.map(u => `<li>${kac(u)}</li>`).join("")}</ul></div>
     <div class="bolum-baslik">${durum.grup} grubu için sağlık uyarıları</div>
     <div class="kart"><ul class="madde">${G.uyarilar.map(u => `<li>${kac(u)}</li>`).join("")}</ul></div>`;
 }
@@ -348,6 +350,9 @@ function dadamoBolumu(g) {
          <h3>Faydalı</h3>${madde(D.takviyeFaydali)}
          ${D.takviyeDikkat.length ? `<h3>Dikkat / önerilmeyen</h3>${madde(D.takviyeDikkat)}` : ""}
          <div class="uyari-satir not"><span>⚕️</span><span>Takviye kullanmadan önce mutlaka hekiminize danışın; özellikle ilaç kullanıyor, hamile ya da emziriyorsanız.</span></div>`)}
+    ${kutu("🩺 Hastalık bölümünden beslenme notları",
+        `${madde(D.hastalikNotlari)}
+         <div class="uyari-satir not"><span>⚕️</span><span>Bunlar kitabın iddialarıdır, bilimsel olarak kanıtlanmamıştır ve tanı/tedavi yerine geçmez. Kitabın ilaç, aşı ve ameliyat önerileri bilerek alınmamıştır.</span></div>`)}
     ${kutu("🏃 Stres ve egzersiz",
         `<p>${kac(D.egzersizNot)}</p>${tablo3(D.egzersiz, ["Egzersiz", "Süre", "Sıklık"])}`)}`;
 }

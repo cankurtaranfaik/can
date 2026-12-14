@@ -204,3 +204,10 @@ Uygulama tüm bu hücrelerde referans olarak D'Adamo değerini gösterir; Bulut 
 - **3. kısım (s. 185–241, tıbbi):** reçetesiz ilaçların bitkisel alternatifleri, aşı ve antibiyotik hassasiyetleri, ameliyat öncesi vitamin protokolü, hastalıklar ve kanser. Güncel tıbbi kılavuzlarla çelişen ve zarar verebilecek öneriler içerdiği için (ör. gebelerde grip aşısından kaçınma, ameliyat öncesi 30.000 IU A vitamini, penisilinden kaçınma) **uygulamaya alınmadı.**
 - **Örnek menüler ve tarifler:** kitaba özgü telifli içerik olduğu için alınmadı.
 - **Kişilik bölümleri:** kitabın kendisi bilimsel olmadığını belirttiği için alınmadı.
+
+## 13. Okumanın tamamlanması
+- **D'Adamo, 3. kısım (s. 185–241) baştan sona okundu.** Beslenmeyle ilgili iddialar her grubun D'Adamo bölümüne “Hastalık bölümünden beslenme notları” olarak eklendi (kitabın iddiası olduğu ve tedavi yerine geçmediği belirtilerek). Sayfa atıfları metinde tek tek doğrulandı (Tip 2 diyabet atfı s. 210 → s. 212 olarak düzeltildi). İlaç, aşı, antibiyotik ve ameliyat önerileri alınmadı (bkz. §12).
+- **Bulut, 6. bölüm dışındaki bölümler kan grubu geçen her cümle için tarandı** (PDF s. 1–239). 6. bölümde olmayan bilgiler (0'da peynir sıklığı, B'de haftalık dana eti, A/AB'de tereyağı yerine sade yağ, AB'de dana eti, 0/B'de sıvı yağlar vb.) “Kitabın diğer bölümlerinden … grubu notları” olarak sayfa atıflarıyla eklendi. Anne ile bebeğin kan grubu farklıysa anne sütünün ağır geleceği iddiası (s. 220) emzirmeden caydırabileceği ve tıbbi dayanağı olmadığı için alınmadı.
+
+## 14. Bulunan teknik hata: güncellemede eski dosya
+Service Worker kurulurken dosyalar tarayıcının HTTP önbelleğinden alınıyordu; yeni sürüm kurulsa bile eski veri kaydedilebiliyordu (testte yakalandı). `sw.js` kurulumu artık her dosyayı `cache: "reload"` ile sunucudan taze alıyor.

@@ -7,6 +7,7 @@
 const DADAMO = {
   "0": {
     lakap: "Avcı",
+    hastalikNotlari: ["Buğday lektini 0'larda bağırsak iltihabını artırır; Crohn, kolit ve huzursuz bağırsakta buğday zehir gibi etki eder (s. 195).", "Buğdayı bırakan 0'larda hapşırma, solunum sorunları ve sindirim şikâyetleri sıklıkla azalır (astım, saman nezlesi) (s. 198).", "Uzun yıllar süt ürünü, buğday ve tatlı mısır tüketen 0'larda Tip 2 diyabet sık görülür (s. 212).", "Tahıl ve patates lektinleri 0'larda eklem iltihabını (artrit) tetikleyebilir; sedef hastalığı olan 0'ların beslenmesinde çoğunlukla tahıl ve süt ürünü fazlası vardır (s. 199, 224).", "Kanama bozukluğu veya inme öyküsü olan 0'lar klorofilden zengin yeşil sebzeleri artırmalı (s. 203)."],
     profil: [
       "Et yiyen (etobur)", "Güçlü, dayanıklı sindirim sistemi", "Aşırı aktif bağışıklık sistemi",
       "Yeni beslenme ve çevre koşullarına uyumu zor", "Strese en iyi yoğun fiziksel etkinlikle yanıt verir",
@@ -75,6 +76,7 @@ const DADAMO = {
 
   "A": {
     lakap: "Çiftçi",
+    hastalikNotlari: ["Ailede kalp hastalığı varsa kırmızı et ve doymuş yağlardan uzak durulmalı; A'larda bunlar trigliserit ve kolesterolü yükseltir (s. 195).", "Süt ürünleri gibi mukus yapan besinler A'larda astım ve sinüziti ağırlaştırır; bunları azaltmak çoğu zaman yeterli olur (s. 198, 220).", "Uzun yıllar bol et ve süt ürünü tüketen A'larda Tip 2 diyabet sık görülür (s. 212).", "A'lar B12'yi zor emer; kansızlık (pernisiyöz anemi) riski yüksektir (s. 202).", "Yiyecekleri açıkta ve soğutmadan bekletmekten kaçının (salmonella riski A ve AB'de daha yüksek) (s. 214).", "Kitap kansere karşı soya (tofu), zarıyla taze yerfıstığı ve yeşil/kahverengi mercimeği A ve AB için önerir (s. 238–239)."],
     profil: [
       "İlk vejetaryen", "Ektiğini biçer", "Hassas sindirim sistemi", "Toleranslı bağışıklık sistemi",
       "Yerleşik beslenme ve çevre koşullarına iyi uyum sağlar", "Strese en iyi sakinleştirici etkinliklerle yanıt verir",
@@ -155,6 +157,7 @@ const DADAMO = {
 
   "B": {
     lakap: "Göçebe",
+    hastalikNotlari: ["Tavuk, mısır ve karabuğday lektinleri en dayanıklı B'lerde bile alerjiyi tetikleyebilir (s. 198).", "Kitap, B'lerde daha sık görülen MS ve benzeri sinir sistemi hastalıklarını tavuk ve mısır lektinleriyle ilişkilendirir (s. 195, 200).", "Kandida (mantar) enfeksiyonu öyküsü olan B'ler buğdayı azaltmalı (s. 218).", "Laktoz intoleransı olan B'ler süt ürünlerine yavaş yavaş alışabilir (s. 197)."],
     profil: [
       "Dengeli", "Güçlü bağışıklık sistemi", "Toleranslı sindirim sistemi", "En esnek beslenme seçeneklerine sahip",
       "Süt ürünü yiyebilen", "Strese en iyi yaratıcılıkla yanıt verir",
@@ -222,6 +225,7 @@ const DADAMO = {
 
   "AB": {
     lakap: "Muamma",
+    hastalikNotlari: ["AB'nin hastalık eğilimleri çoğunlukla A'ya benzer: kırmızı et ve doymuş yağlar kalp için, mukus yapan besinler solunum için sorun olabilir (s. 195, 203).", "A'lar gibi B12 emilimi zayıftır; kansızlık riski vardır (s. 202).", "Yiyecekleri açıkta ve soğutmadan bekletmekten kaçının (salmonella riski) (s. 214).", "Kitap kansere karşı soya (tofu), zarıyla taze yerfıstığı ve mercimeği A ve AB için önerir (s. 238–239)."],
     profil: [
       "A ve B'nin modern birleşimi", "Değişen beslenme ve çevre koşullarına bukalemun gibi uyum",
       "Hassas sindirim sistemi", "Aşırı toleranslı bağışıklık sistemi",

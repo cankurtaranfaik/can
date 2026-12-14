@@ -1,7 +1,7 @@
 // Service Worker: uygulamayı çevrimdışı çalıştırır.
 // ÖNEMLİ: Dosyaları her güncellediğinizde SURUM değerini artırın (kan-v2, kan-v3 ...),
 // yoksa telefonlar eski önbelleği göstermeye devam eder.
-const SURUM = "kan-v5";
+const SURUM = "kan-v6";
 const DOSYALAR = [
   "./",
   "index.html",
@@ -16,9 +16,16 @@ const DOSYALAR = [
   "ikonlar/ikon-512.png",
 ];
 
-// Kurulum: tüm dosyaları önbelleğe al
+// Kurulum: tüm dosyaları önbelleğe al.
+// cache: "reload" -> tarayıcının HTTP önbelleğini ATLA, dosyayı sunucudan taze al.
+// (Aksi halde yeni sürüm kurulurken HTTP önbelleğindeki ESKİ dosyalar kaydedilebilir;
+//  GitHub Pages dosyaları ~10 dk önbellekte tutar.)
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SURUM).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(SURUM)
+      .then((c) => c.addAll(DOSYALAR.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 // Etkinleşme: eski sürüm önbelleklerini sil
