@@ -91,6 +91,7 @@ function vurgula(ad, sorguN) {
 
 /** Tek bir metnin sorguya puanı (0 = eşleşmedi) */
 function puanla(metin, q, kelimeler) {
+  if (metin === q || metin.replace(/\s*\(.*?\)/g, "") === q) return 4;  // tam eşleşme her zaman ilk ("kivi" -> Kivi)
   if (metin.startsWith(q)) return 3;                                   // "lebl" -> "leblebi"
   if (metin.split(/[\s/(),-]+/).some(k => k.startsWith(q))) return 2; // "eti" -> "dana eti"
   if (kelimeler.every(k => metin.includes(k))) return 1;              // "kuru incir" -> "incir (taze / kuru)"
@@ -316,7 +317,7 @@ function cizGrup() {
     ${G.kiloAldiran.length ? `<div class="kart"><h3>⚠️ Kilo aldıran / sıkıntı veren</h3>${tablo(G.kiloAldiran)}</div>` : ""}
     ${G.yarayan.length ? `<div class="kart"><h3>✅ Yarayan</h3>${tablo(G.yarayan)}</div>` : ""}
     <div class="bolum-baslik">Kitaptaki listeler (6. bölüm)</div>
-    <p class="aciklama">Kitabın metnindeki listeler aynen aktarılmıştır. Arama ve Liste sekmeleri kitabın sonundaki renkli tabloyu esas alır; ikisi bazı besinlerde farklı olabilir.</p>
+    <p class="aciklama">Bulut'un kitap metnindeki listeler aynen aktarılmıştır. Arama ve Liste sekmeleri ise öncelikli kaynak olarak <b>${KAYNAK_AD[durum.kaynak]}</b> kitabını esas alır (Hakkında ekranından değiştirilebilir); bu yüzden bazı besinlerde buradaki listelerden farklı sınıf görebilirsiniz.</p>
     ${G.listeler.map(l => `
       <details class="kat">
         <summary>${kac(l.baslik)}</summary>
