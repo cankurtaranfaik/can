@@ -35,7 +35,7 @@ ADLAR = {
     37: "Levrek", 38: "Levrek (ak)", 39: "Levrek (çizgili)", 40: "Levrek (deniz)",
     41: "Levrek (gümüş)", 42: "Levrek (sarı)", 43: "Lüfer", 44: "Mercan",
     45: "Mersin (beluga)", 46: "Mersin balığı", 47: "Barlam (berlam)", 48: "Mezgit",
-    49: "Akivades (clam)", 50: "Midye", 51: "Morina", 52: "Ringa", 53: "Sardalya",
+    49: "Midye (akivades / clam)", 50: "Midye", 51: "Morina", 52: "Ringa", 53: "Sardalya",
     54: "Sazan", 55: "Somon", 56: "Somon havyarı", 57: "Sudak (tatlı su)",
     58: "Deniz tarağı", 59: "Tekir", 60: "Tirsi", 61: "Turna balığı", 62: "Uskumru",
     63: "Yayın balığı", 64: "Yengeç", 65: "Yılan balığı",
@@ -82,21 +82,21 @@ ADLAR = {
     189: "Tatlı patates", 190: "Yam", 191: "Patlıcan", 192: "Pazı", 193: "Pırasa",
     194: "Radika", 195: "Ravent", 196: "Rezene", 197: "Roka", 198: "Sarısabır (aloe)",
     199: "Sarımsak", 200: "Soğan", 201: "Su teresi", 202: "Şalgam",
-    203: "Beyaz turp (daikon)", 204: "Turp", 205: "Turp filizi", 206: "Turşu (sirkeli)",
+    203: "Kırmızı turp", 204: "Turp", 205: "Turpotu (turp filizi)", 206: "Turşu (sirkeli)",
     207: "Turşu (tuzlu suda)", 208: "Zencefil", 209: "Siyah zeytin (kimyasalla karartılmış)",
     210: "Yeşil zeytin",
     # --- Tahıllar ve unlu ürünler ---
     211: "Akdarı / kumdarı", 212: "Kavılca (Alman buğdayı) ürünleri",
-    213: "Kavılca (Alman buğdayı)", 214: "Arpa", 215: "Buğday (glütenli un ürünleri)",
+    213: "Kavılca (Alman buğdayı)", 214: "Arpa", 215: "Beyaz buğday",
     216: "Esmer buğday", 217: "Beyaz un ürünleri", 218: "Buğday kepeği",
     219: "Tam buğday / kepekli ürünler", 220: "Bulgur / kuskus", 221: "Karabuğday",
-    222: "Karabuğday makarnası", 223: "Çavdar unu", 224: "Enginar unu / makarnası",
+    222: "Karabuğday makarnası", 223: "Çavdar (unu)", 224: "Enginar unu / makarnası",
     225: "Horoz ibiği tohumu (amarant)", 226: "İrmik ürünleri / makarna",
     227: "Çimlendirilmiş çavdar ekmeği (Esene)", 228: "Çimlendirilmiş buğday ekmeği (Hezekiel)",
     229: "Mısır", 230: "Glütensiz ekmek", 231: "Patlamış mısır", 232: "Pirinç lapası",
     233: "Patlamış pirinç", 234: "Yabani pirinç", 235: "Pirinç keki / unu",
     236: "Pirinç kepeği", 237: "Pirinç sütü", 238: "Pirinç (beyaz / esmer / basmati) ve ekmeği",
-    239: "Saf çavdar ekmeği", 240: "Soya unu / ekmeği", 241: "Glüten unu",
+    239: "Saf çavdar ekmeği", 240: "Soya unu / ekmeği", 241: "Buğday unu (glüten unu)",
     242: "Yulaf unu", 243: "Yulaf kepeği / yulaf ezmesi",
     # --- Baklagiller ---
     244: "Bakla", 245: "Barbunya", 246: "Börülce", 247: "Taze fasulye",
@@ -105,13 +105,13 @@ ADLAR = {
     255: "Soya fasulyesi", 256: "Tempeh (fermente soya)", 257: "Soya ezmesi (flakes)",
     258: "Soya granülü", 259: "Tofu (soya keki)", 260: "Soya peyniri", 261: "Soya sütü",
     # --- Kuruyemiş ve tohumlar ---
-    262: ["Kaju", "Antep fıstığı"], 263: "Ayçekirdeği",
+    262: ["Kaju", "Antep fıstığı"], 263: "Ayçiçeği çekirdeği",
     264: ["Badem peyniri", "Badem sütü", "Badem"], 265: "Ceviz", 266: "Kara ceviz",
     267: "Amerikan cevizi (hickory)", 268: "Çam fıstığı", 269: "Fındık",
     270: "Haşhaş tohumu", 271: "Kabak çekirdeği", 272: "Kestane", 273: "Keten tohumu",
     274: "Susam", 275: "Tahin", 276: "Yerfıstığı / fıstık ezmesi",
     # --- Yağlar ---
-    277: ["Avokado yağı", "Ayçiçek yağı"], 278: "Badem yağı",
+    277: ["Avokado yağı", "Ayçiçeği yağı"], 278: "Badem yağı",
     279: "Balık yağı (morina karaciğer yağı)", 280: "Ceviz yağı", 281: "Hindistan cevizi yağı",
     282: "Keten tohumu yağı", 283: "Kanola (kolza) yağı", 284: "Mısırözü yağı",
     285: "Pamuk yağı", 286: "Soya yağı", 287: "Susam yağı", 288: "Yerfıstığı yağı",
@@ -137,10 +137,10 @@ ADLAR = {
     341: "MSG (monosodyum glutamat)", 342: "Reçel (uygun meyvelerden)", 343: None,
     344: "Salata sosu (uygun malzemeli)", 345: "Sirke (beyaz / kırmızı / balzamik)",
     346: "Elma sirkesi", 347: "Soya sosu", 348: "Tamari (buğdaysız soya sosu)",
-    349: "Miso", 350: "Turşu sosu",
+    349: "Miso (tofu türü)", 350: "Turşu (çeşni)",
     # --- Tatlandırıcılar ---
     351: "Akçaağaç şurubu", 352: "Arpa maltı", 353: "Badem özü", 354: "Bal",
-    355: "Mısır şurubu", 356: "Pirinç şurubu", 357: "Şeker (beyaz / esmer)", 358: "Stevya",
+    355: "Mısır şurubu", 356: "Pirinç şurubu", 357: "Şeker (beyaz / esmer)", 358: "Stevya (şeker bitkisi)",
     359: "Dekstroz", 360: "Fruktoz", 361: "İnvert şeker", 362: "Maltodekstrin",
     363: "Sukanat (ham şeker kamışı)", 364: "Aspartam",
 }
@@ -174,6 +174,9 @@ EKSIKLER = [
 METIN = [
     ("et", "Karışık etler (salam, sucuk, sosis, hazır kıyma)", "R", "R", "R", "R"),
     ("sut", "Yayık ayranı", "R", "R", "Y", "R"),
+    ("sut", "Kaşar peyniri (yağlı, eski / yeni)", None, "R", None, None),   # A süt/zararlı (s. 265)
+    ("sut", "Hellim peyniri", None, "Y", None, None),                         # A süt/yenilebilir (s. 265)
+    ("tatli", "Pekmez (melas)", None, None, "Y", "Y"),                        # B ve AB baharat/yenilebilir: "Melas"
     # Bitki çayları: her grubun "Çaylar" listesinden
     ("cay", "Adaçayı çayı", "Y", None, "G", "G"),
     ("cay", "Ahududu yaprağı çayı", "Y", "Y", "G", "Y"),
@@ -208,6 +211,51 @@ METIN = [
     ("cay", "Zencefil çayı", "G", "G", "G", "G"),
 ]
 KATEGORI_EK = {"cay": ("Bitki çayları", "🍵")}
+
+# 5) Eş anlamlı / gündelik adlar: aramada bu adlar yazılınca ilgili besin bulunur.
+#    Yalnızca (a) kitabın kendisinin kurduğu eşleşmeler ya da (b) aynı yiyeceğin
+#    başka adı olan açık eş anlamlılar. Yeni bir sınıflandırma UYDURULMAZ.
+ESANLAM = {
+    "Nohut": ["leblebi", "kavrulmuş nohut"],                 # kitap s.247: "Leblebi bakliyat kısmına girer"
+    "Yoğurt": ["ayran", "cacık", "ev yoğurdu"],               # kitap ayranı/cacığı yoğurtla birlikte anar
+    "Karışık etler (salam, sucuk, sosis, hazır kıyma)": ["jambon", "kıyma", "sucuk", "salam", "sosis"],
+    "Pirinç (beyaz / esmer / basmati) ve ekmeği": ["pilav", "pirinç pilavı", "pirinç ekmeği", "basmati"],
+    "Beyaz un ürünleri": ["beyaz ekmek", "francala", "pide", "somun", "simit", "yufka", "lavaş", "poğaça", "börek"],
+    "Tam buğday / kepekli ürünler": ["kepekli ekmek", "tam buğday ekmeği", "tam buğday unu"],
+    "İrmik ürünleri / makarna": ["spagetti", "erişte", "şehriye"],
+    "Tavuk eti": ["piliç", "tavuk göğsü", "tavuk but"],
+    "Taze fasulye": ["yeşil fasulye", "çalı fasulyesi"],
+    "Kuru fasulye": ["dermason"],
+    "Yeşil biber (sivri / çarliston)": ["dolmalık biber", "sivri biber"],
+    "Pancar": ["kırmızı pancar"],
+    "Ayçiçeği çekirdeği": ["çekirdek", "ayçekirdeği", "ay çekirdeği"],
+    "Siyah çay": ["çay", "demli çay"],
+    "Kahve": ["türk kahvesi", "filtre kahve"],
+    "Gazoz / kola": ["gazlı içecek", "meşrubat", "kola"],
+    "Şeker (beyaz / esmer)": ["toz şeker", "kesme şeker"],
+    "Kayısı / suyu": ["kuru kayısı", "zerdali"],
+    "Üzüm": ["kara üzüm", "siyah üzüm", "yeşil üzüm"],
+    "Kırmızı mercimek": ["mercimek çorbası"],
+    "Dana karaciğeri (ciğer)": ["karaciğer", "arnavut ciğeri"],
+    "Kıvırcık marul": ["kıvırcık"],
+    "Lor / süzme peynir": ["lor peyniri", "çökelek"],
+    "Sakız kabağı (kara kabak)": ["kabak yemeği"],
+    "Zeytinyağı": ["sızma zeytinyağı"],
+    "Sade soda (maden suyu)": ["maden suyu", "soda"],
+}
+
+# 6) Kullanıcıya gösterilecek açıklama notları (kitaptaki etiket belirsizse vb.)
+NOTLAR = {
+    "Nohut": "Kitap (s. 247): “Leblebi bakliyat kısmına girer.” Leblebi için nohut değerlendirmesi geçerlidir.",
+    "Pirinç lapası": "Kitabın tablosunda bu satırda yalnızca “Pirinç” yazıyor; İngilizce karşılığı “Cream of rice” (pirinç lapası/kreması).",
+    "Patlamış pirinç": "Kitabın tablosunda bu satırda yalnızca “Pirinç” yazıyor; İngilizce karşılığı “Puffed rice” (patlamış pirinç).",
+    "Pirinç (beyaz / esmer / basmati) ve ekmeği": "Kitabın tablosunda “Pirinç ekmeği” yazıyor; İngilizce karşılığı pirinç (beyaz/esmer/basmati) ve pirinç ekmeği. Kitap metni B ve AB için pirinci şifa sayar.",
+    "Kırmızı turp": "Kitabın tablosunda “Turp / Kırmızı”; İngilizce karşılığı “Daikon”.",
+    "Midye (akivades / clam)": "Kitabın tablosunda iki ayrı “Midye” satırı var; bu satırın İngilizce karşılığı “Clam” (akivades).",
+    "Kaymak": "Kitabın tablosunda “Kaymak”; İngilizce karşılığı “Buttermilk” (yayık altı).",
+    "Yoğurt": "Ayran ve cacık yoğurttan yapıldığı için yoğurt değerlendirmesi esas alınabilir. Kitap: bakliyat ve et ile birlikte yoğurt/ayran yenmemeli.",
+    "Kuru fasulye": "Kitap A grubu için dermason türünü zararlı, normal Anadolu kuru fasulyesini yenilebilir sayar (s. 267).",
+}
 
 
 def main():
@@ -250,8 +298,20 @@ def main():
 
     # Harf kodlarını uygulamanın kullandığı kodlara çevir: s=şifa, y=yenilebilir, z=zararlı, null=bilgi yok
     kod = {"G": "s", "Y": "y", "R": "z", None: None}
-    cikti = [{"ad": b["ad"], "k": b["k"], "en": b["en"],
-              "g": [kod[x] for x in b["g"]], "m": b["kaynak"] == "metin"} for b in besinler]
+    cikti = []
+    for b in besinler:
+        o = {"ad": b["ad"], "k": b["k"], "en": b["en"],
+             "g": [kod[x] for x in b["g"]], "m": b["kaynak"] == "metin"}
+        if b["ad"] in ESANLAM:
+            o["es"] = ESANLAM[b["ad"]]
+        if b["ad"] in NOTLAR:
+            o["not"] = NOTLAR[b["ad"]]
+        cikti.append(o)
+    # Eş anlam / not anahtarları gerçekten var olan besinlere mi bağlı? (yazım hatasını yakala)
+    adlar = {b["ad"] for b in besinler}
+    for anahtar in list(ESANLAM) + list(NOTLAR):
+        if anahtar not in adlar:
+            raise SystemExit(f"Eş anlam/not anahtarı bulunamadı: {anahtar}")
 
     sira = [k for (_, _, k, _, _) in KATEGORILER] + list(KATEGORI_EK)
     kat_liste = [{"id": k, "ad": kat_ad[k][0], "emoji": kat_ad[k][1]} for k in sira]
@@ -261,6 +321,7 @@ def main():
     with open(hedef, "w", encoding="utf-8") as f:
         f.write("// OTOMATİK ÜRETİLDİ: araclar/veri_olustur.py — elle düzenlemeyin.\n")
         f.write("// g dizisi sırası: [0, A, B, AB]  |  s=şifa, y=yenilebilir, z=zararlı, null=kitapta bilgi yok\n")
+        f.write("// es=eş anlamlı adlar (aramada kullanılır), not=açıklama notu\n")
         f.write("// m=true -> kaynak kitabın metni (6. bölüm); aksi halde kitabın sonundaki renkli tablo\n")
         f.write("const KATEGORILER = " + json.dumps(kat_liste, ensure_ascii=False) + ";\n")
         f.write("const BESINLER = [\n")

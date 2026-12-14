@@ -35,8 +35,13 @@ function normal(s) {
     .trim();
 }
 
-// Arama indeksini bir kez hazırla (her tuşta yeniden normalleştirmemek için)
-const INDEKS = BESINLER.map((b, i) => ({ i, n: normal(b.ad), en: normal(b.en || "") }));
+// Arama indeksini bir kez hazırla (her tuşta yeniden normalleştirmemek için).
+// metinler[0] = besinin adı, sonrakiler = eş anlamlı adlar (leblebi -> Nohut gibi)
+const INDEKS = BESINLER.map((b, i) => ({
+  i,
+  metinler: [b.ad, ...(b.es || [])].map(normal),
+  en: normal(b.en || ""),
+}));
 
 /** Bir besinin seçili gruptaki durum kodu ("s" | "y" | "z" | "n") */
 function durumu(b, grup = durum.grup) {
@@ -57,33 +62,43 @@ function vurgula(ad, sorguN) {
   return kac(ad.slice(0, yer)) + "<mark>" + kac(ad.slice(yer, yer + sorguN.length)) + "</mark>" + kac(ad.slice(yer + sorguN.length));
 }
 
+/** Tek bir metnin sorguya puanı (0 = eşleşmedi) */
+function puanla(metin, q, kelimeler) {
+  if (metin.startsWith(q)) return 3;                                   // "lebl" -> "leblebi"
+  if (metin.split(/[\s/(),-]+/).some(k => k.startsWith(q))) return 2; // "eti" -> "dana eti"
+  if (kelimeler.every(k => metin.includes(k))) return 1;              // "kuru incir" -> "incir (taze / kuru)"
+  return 0;
+}
+
 /**
- * Arama: puanla ve sırala.
- *  3 puan: ad sorguyla başlıyor     ("dan" -> "Dana eti")
- *  2 puan: bir kelimesi sorguyla başlıyor ("eti" -> "Dana eti")
- *  1 puan: herhangi bir yerinde geçiyor / İngilizce adında geçiyor
+ * Arama: her besinin adını ve eş anlamlılarını puanla, en iyisini al, sırala.
+ * Dönüş: [{ i: besin indeksi, es: eşleşen eş anlamlı (ad eşleştiyse null) }]
  */
 function ara(sorgu) {
   const q = normal(sorgu);
   if (!q) return [];
+  const kelimeler = q.split(/\s+/);
   const sonuc = [];
   for (const x of INDEKS) {
-    let p = 0;
-    if (x.n.startsWith(q)) p = 3;
-    else if (x.n.split(/[\s/(),-]+/).some(k => k.startsWith(q))) p = 2;
-    else if (x.n.includes(q) || x.en.includes(q)) p = 1;
-    if (p) sonuc.push({ i: x.i, p });
+    let enIyi = 0, es = null;
+    x.metinler.forEach((m, k) => {
+      const p = puanla(m, q, kelimeler);
+      if (p > enIyi) { enIyi = p; es = k === 0 ? null : BESINLER[x.i].es[k - 1]; }
+    });
+    if (!enIyi && kelimeler.every(k => x.en.includes(k))) enIyi = 1;  // İngilizce adı
+    if (enIyi) sonuc.push({ i: x.i, p: enIyi, es });
   }
   sonuc.sort((a, b) => b.p - a.p || BESINLER[a.i].ad.localeCompare(BESINLER[b.i].ad, "tr"));
-  return sonuc.map(s => s.i);
+  return sonuc;
 }
 
-function besinSatiri(i, sorguN = "") {
+function besinSatiri(i, sorguN = "", es = null) {
   const b = BESINLER[i];
   const kod = durum.grup ? durumu(b) : null;
+  const alt = es ? `“${kac(es)}” olarak · ${kac(KAT[b.k].ad)}` : kac(KAT[b.k].ad);
   return `<li data-i="${i}">
       <span class="emo">${KAT[b.k].emoji}</span>
-      <span class="ad">${vurgula(b.ad, sorguN)}<small>${kac(KAT[b.k].ad)}${b.m ? " · kitap metni" : ""}</small></span>
+      <span class="ad">${vurgula(b.ad, sorguN)}<small>${alt}${b.m ? " · kitap metni" : ""}</small></span>
       ${kod ? rozet(kod) : ""}
     </li>`;
 }
@@ -114,10 +129,12 @@ function cizAra() {
   const q = $("#arama").value;
   const qN = normal(q);
   const sonuc = ara(q);
-  $("#ara-sonuc").innerHTML = sonuc.slice(0, 80).map(i => besinSatiri(i, qN)).join("");
+  $("#ara-sonuc").innerHTML = sonuc.slice(0, 80).map(s => besinSatiri(s.i, qN, s.es)).join("");
 
   if (q.trim() && !sonuc.length) {
-    $("#ara-ozet").innerHTML = `<p class="bos">“${kac(q)}” bulunamadı.<br>Farklı bir yazım deneyin (ör. “hıyar” yerine “salatalık”).</p>`;
+    $("#ara-ozet").innerHTML = `<p class="bos">“${kac(q)}” kitabın listelerinde bulunamadı.<br>
+      Daha kısa ya da farklı bir ad deneyin (ör. “köfte” yerine “dana eti”, “menemen” yerine “domates”).<br>
+      Kitap yalnızca tek tek besinleri sınıflandırır; yemeklerde içindeki malzemelere bakın.</p>`;
     return;
   }
   if (q.trim()) { $("#ara-ozet").innerHTML = ""; return; }
@@ -237,7 +254,7 @@ function cizOgun() {
 
 function cizOgunOneri() {
   const q = $("#ogun-arama").value;
-  $("#ogun-oneri").innerHTML = ara(q).slice(0, 8).map(i => besinSatiri(i, normal(q))).join("");
+  $("#ogun-oneri").innerHTML = ara(q).slice(0, 8).map(s => besinSatiri(s.i, normal(q), s.es)).join("");
 }
 
 // ---------- 4) GRUBUM ----------
@@ -269,6 +286,7 @@ function cizGrup() {
             <div class="y"><b>Yenilebilir</b>${kac(l.y)}</div>
             <div class="z"><b>Zararlı</b>${kac(l.z)}</div>
           </div>
+          ${l.not ? `<p class="soluk">📖 ${kac(l.not)}</p>` : ""}
         </div>
       </details>`).join("")}
     <div class="bolum-baslik">${durum.grup} grubu için sağlık uyarıları</div>
@@ -326,6 +344,9 @@ function detayAc(i) {
       const k = durumu(b, g);
       return `<div class="${k}${g === durum.grup ? " secili" : ""}"><b>${g}</b>${DURUM_AD[k]}</div>`;
     }).join("")}</div>
+    ${b.not ? `<div class="uyari-satir not"><span>📖</span><span>${kac(b.not)}</span></div>` : ""}
+    ${b.es ? `<p class="soluk">Diğer adlarla arama: ${b.es.map(kac).join(", ")}</p>` : ""}
+    ${b.g.includes(null) ? `<p class="soluk">“Bilgi yok”: kitap bu besin için o kan grubuna bir şey söylemiyor.</p>` : ""}
     <p class="soluk">Kaynak: ${b.m ? "kitabın 6. bölüm metni (tabloda yer almıyor)" : "kitabın sonundaki renkli besinler tablosu"}.</p>
     <button class="birincil" data-ogune="${i}">🍽️ Öğüne ekle</button>
     <button class="kapat" id="detay-kapat">Kapat</button>`;

@@ -29,6 +29,9 @@ iPhone'da denemek için dosyaları HTTPS veren bir statik barındırıcıya (ör
 | `araclar/tablo_oku.py` | PDF'teki renkli tabloyu piksel renginden okur → `tablo_ham.json` |
 | `araclar/veri_olustur.py` | Ham tabloyu adlandırır/kategorize eder → `js/besinler.js` |
 | `araclar/ikon_ciz.py` | Uygulama ikonlarını çizer |
+| `araclar/kontrol_resmi.py` | Doğrulama: tablo sayfası ile uygulama verisini yan yana çizer |
+| `araclar/metin_kontrol.py` | Doğrulama: `kitap.js` listelerini kitap metniyle iki yönlü karşılaştırır |
+| `DOGRULAMA.md` | Kitapla yapılan veri kontrolünün sonuçları ve kitabın iç tutarsızlıkları |
 
 ## Veri nasıl çıkarıldı?
 Kitabın sonundaki tablo renk kodludur (yeşil = şifa, sarı = yenilebilir, kırmızı = zararlı) ve OCR metninde renk kaybolur. `tablo_oku.py`:
