@@ -567,4 +567,13 @@ ciz();
 // Service Worker: çevrimdışı çalışma (yalnız https veya localhost'ta çalışır)
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Yeni sürüm devreye girince (controllerchange) sayfayı bir kez yenile: telefonda açık duran eski sürüm kalmasın.
+  // İlk kurulumda (önceden kontrol eden bir sürüm yokken) yenileme yapılmaz.
+  const oncekiSurumVardi = !!navigator.serviceWorker.controller;
+  let yenilendi = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!oncekiSurumVardi || yenilendi) return;
+    yenilendi = true;
+    location.reload();
+  });
 }
